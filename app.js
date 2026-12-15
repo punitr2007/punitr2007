@@ -232,10 +232,9 @@ Specializing in systems software, real-time multimedia AI pipelines, hardware ED
   2. <a href="https://github.com/punitr2007/SmartPlayer" target="_blank" style="color:var(--accent-amber)">SmartPlayer</a> - Real-time AI 120+ FPS Video Interpolation for mpv
   3. <a href="https://github.com/punitr2007/lsfg-mpv-interpolation-configs" target="_blank" style="color:var(--accent-amber)">lsfg-mpv-interpolation-configs</a> - Vulkan Frame Generation for Linux
   4. <a href="https://github.com/punitr2007/mathstudio" target="_blank" style="color:var(--accent-amber)">MathStudio</a> - Visual LaTeX & MathLive Document Editor
-  5. <a href="https://github.com/punitr2007/ims_app" target="_blank" style="color:var(--accent-amber)">IMS NSUT Portal</a> - Next.js 15 Academic Dashboard & Notice Engine
-  6. <a href="https://github.com/punitr2007/PDFtools" target="_blank" style="color:var(--accent-amber)">PDFtools</a> - Smart OCR-driven Image-to-Sorted-PDF Builder
-  7. <a href="https://github.com/punitr2007/Discmaster" target="_blank" style="color:var(--accent-amber)">DiscMaster</a> - Optical Media Recovery & Transcoding Studio
-  8. <a href="https://github.com/punitr2007/Study-Material" target="_blank" style="color:var(--accent-amber)">Study-Material</a> - NSUT Sem 3 Verified Academic Archive`,
+  5. <a href="https://github.com/punitr2007/PDFtools" target="_blank" style="color:var(--accent-amber)">PDFtools</a> - Smart OCR-driven Image-to-Sorted-PDF Builder
+  6. <a href="https://github.com/punitr2007/Discmaster" target="_blank" style="color:var(--accent-amber)">DiscMaster</a> - Optical Media Recovery & Transcoding Studio
+  7. <a href="https://github.com/punitr2007/Study-Material" target="_blank" style="color:var(--accent-amber)">Study-Material</a> - NSUT Sem 3 Verified Academic Archive`,
 
     contact: `<b>Reach Out & Connect:</b>
   • <b>Email:</b> <a href="mailto:punitr2007@gmail.com" style="color:var(--accent-cyan)">punitr2007@gmail.com</a>
@@ -550,20 +549,6 @@ const projectModalData = {
       </ul>
     `,
     githubUrl: "https://github.com/punitr2007/mathstudio"
-  },
-  ims_app: {
-    title: "IMS NSUT Portal & Ingestion Engine",
-    badge: "Next.js 15 Full-Stack",
-    body: `
-      <p><b>IMS NSUT Portal</b> is a high-performance web dashboard & background scraper for Netaji Subhas University of Technology.</p>
-      <h4>Capabilities</h4>
-      <ul>
-        <li><b>Sub-10ms Fuzzy Circular Search:</b> Instant search across 10,000+ historical administrative notices and circulars.</li>
-        <li><b>Attendance Margin Analytics:</b> Smart calculator computing exact bunk allowances to maintain 75% university attendance threshold.</li>
-        <li><b>Automated Notice Sync:</b> GitHub Actions background workflows running hourly circular scrapers with Tesseract OCR captcha solving.</li>
-      </ul>
-    `,
-    githubUrl: "https://github.com/punitr2007/ims_app"
   },
   pdftools: {
     title: "PDFtools: Smart Image-to-Sorted-PDF Builder",
