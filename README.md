@@ -20,61 +20,40 @@ Engineering undergraduate at [NSUT](https://nsut.ac.in), New Delhi. I write Rust
 
 ## Projects
 
-### HDL EDA Studio
-
-[Verilog_Tool](https://github.com/punitr2007/Verilog_Tool) · Tauri v2, Rust, React 19, Monaco, iverilog, WASM
-
-Desktop workstation and web IDE for SystemVerilog, Verilog and VHDL. Two Monaco editors, a high-DPI waveform viewer, and it works offline.
-
-<a href="https://github.com/punitr2007/Verilog_Tool"><img src="assets/verilog_preview.png" width="640" alt="HDL EDA Studio showing a gate-level schematic"></a>
-
-### SmartPlayer
-
-[SmartPlayer](https://github.com/punitr2007/SmartPlayer) · Python, mpv, VapourSynth, RIFE, ncnn-Vulkan, Lua
-
-Real-time AI frame interpolation and hardware-accelerated playback for mpv, with on-screen controls inside the player.
-
-### Lossless Scaling frame generation for mpv
-
-[lsfg-mpv-interpolation-configs](https://github.com/punitr2007/lsfg-mpv-interpolation-configs) · Vulkan, mpv, Wayland, Bash
-
-Turns 24 and 30/60 FPS video into 72, 96 or 120+ FPS on Linux through Vulkan swapchain frame generation. Includes CLI presets.
-
-### MathStudio
-
-[mathstudio](https://github.com/punitr2007/mathstudio) · React 19, TypeScript, MathLive, PDF.js
-
-Keyboard-first editor for maths assignments. Problem sheets open in a split-screen PDF viewer, and documents export to LaTeX or Markdown.
-
-<a href="https://github.com/punitr2007/mathstudio"><img src="assets/mathstudio.png" width="640" alt="MathStudio editor"></a>
-
-### IMS NSUT portal
-
-[ims_app](https://github.com/punitr2007/ims_app) · Next.js 15, TypeScript, Tailwind CSS, Tesseract.js
-
-Academic dashboard for NSUT students. Fuzzy search over university circulars, attendance margin tracking, and a background sync engine.
-
-### PDFtools
-
-[PDFtools](https://github.com/punitr2007/PDFtools) · Python, Tesseract, Pillow
-
-Reads screenshots of exam questions, finds the question numbers, sorts them naturally and builds one clean PDF.
-
-<a href="https://github.com/punitr2007/PDFtools"><img src="assets/pdftools.png" width="640" alt="PDFtools output"></a>
-
-### DiscMaster
-
-[Discmaster](https://github.com/punitr2007/Discmaster) · Python, GTK, FFmpeg, cdrdao, AppImage
-
-Desktop app to rip, recover and convert old optical media: VCD, DVD, audio CD and raw CD-ROM XA dumps. Ships as an AppImage.
-
-<a href="https://github.com/punitr2007/Discmaster"><img src="assets/discmaster.png" width="640" alt="DiscMaster window"></a>
-
-### Study-Material
-
-[Study-Material](https://github.com/punitr2007/Study-Material)
-
-NSUT course archive: past papers sorted by exam, unit-wise notes, reference books and lab manuals.
+<table>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/Verilog_Tool">HDL EDA Studio</a></b><br><sub>Tauri v2, Rust, React 19, Monaco, iverilog, WASM</sub><br>Desktop workstation and web IDE for SystemVerilog, Verilog and VHDL. Two Monaco editors, a high-DPI waveform viewer, and it works offline.</td>
+<td align="center" valign="middle" width="38%"><a href="https://github.com/punitr2007/Verilog_Tool"><img src="assets/verilog_preview.png" width="260" alt="HDL EDA Studio showing a gate-level schematic"></a></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/SmartPlayer">SmartPlayer</a></b><br><sub>Python, mpv, VapourSynth, RIFE, ncnn-Vulkan, Lua</sub><br>Real-time AI frame interpolation and hardware-accelerated playback for mpv, with on-screen controls inside the player.</td>
+<td align="center" valign="middle" width="38%"></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/lsfg-mpv-interpolation-configs">Lossless Scaling for mpv</a></b><br><sub>Vulkan, mpv, Wayland, Bash</sub><br>Turns 24 and 30/60 FPS video into 72, 96 or 120+ FPS on Linux through Vulkan swapchain frame generation. Includes CLI presets.</td>
+<td align="center" valign="middle" width="38%"></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/mathstudio">MathStudio</a></b><br><sub>React 19, TypeScript, MathLive, PDF.js</sub><br>Keyboard-first editor for maths assignments. Problem sheets open in a split-screen PDF viewer, and documents export to LaTeX or Markdown.</td>
+<td align="center" valign="middle" width="38%"><a href="https://github.com/punitr2007/mathstudio"><img src="assets/mathstudio.png" width="260" alt="MathStudio editor"></a></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/ims_app">IMS NSUT portal</a></b><br><sub>Next.js 15, TypeScript, Tailwind CSS, Tesseract.js</sub><br>Academic dashboard for NSUT students. Fuzzy search over university circulars, attendance margin tracking, and a background sync engine.</td>
+<td align="center" valign="middle" width="38%"></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/PDFtools">PDFtools</a></b><br><sub>Python, Tesseract, Pillow</sub><br>Reads screenshots of exam questions, finds the question numbers, sorts them naturally and builds one clean PDF.</td>
+<td align="center" valign="middle" width="38%"><a href="https://github.com/punitr2007/PDFtools"><img src="assets/pdftools.png" width="260" alt="PDFtools output"></a></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/Discmaster">DiscMaster</a></b><br><sub>Python, GTK, FFmpeg, cdrdao, AppImage</sub><br>Desktop app to rip, recover and convert old optical media: VCD, DVD, audio CD and raw CD-ROM XA dumps. Ships as an AppImage.</td>
+<td align="center" valign="middle" width="38%"><a href="https://github.com/punitr2007/Discmaster"><img src="assets/discmaster.png" width="260" alt="DiscMaster window"></a></td>
+</tr>
+<tr>
+<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/Study-Material">Study-Material</a></b><br><sub>OCR classifier, course notes</sub><br>NSUT course archive: past papers sorted by exam, unit-wise notes, reference books and lab manuals.</td>
+<td align="center" valign="middle" width="38%"></td>
+</tr>
+</table>
 
 ## Tools
 
