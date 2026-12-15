@@ -1,9 +1,8 @@
 /* ==========================================================================
    Punit Ranjan (@punitr2007) - portfolio styles
 
-   Idea: a timing diagram. Blue is a real signal, orange is something the
-   machine generated in between. Blue carries links and structure; orange is
-   used only for emphasis and keyboard focus.
+   Blue carries links and structure; orange is used only for emphasis and
+   keyboard focus. The terminal is the one dark block.
    ========================================================================== */
 
 :root {
@@ -122,33 +121,15 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--paper
 }
 .hero-description { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; line-height: 1.6; margin-bottom: 32px; }
 .hero-description b { color: var(--ink); }
-.hero-cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(40px, 6vw, 72px); }
+.hero-cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 
-.timing { margin: 0; }
-.timing svg { width: 100%; height: auto; display: block; overflow: visible; }
-.timing-grid line { stroke: var(--grid); stroke-width: 1; }
-.timing-label { font-family: var(--font-body); font-size: 15px; font-weight: 500; fill: var(--ink-soft); }
-.trace { fill: none; stroke-width: 3; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-.trace-src { stroke: var(--signal); }
-.trace-gen { stroke: var(--generated); stroke-width: 2.5; }
-.timing-sweep line { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.timing figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; font-size: 0.92rem; color: var(--ink-soft); }
-.key { display: inline-block; width: 18px; height: 3px; margin-right: -12px; }
-.key-src { background: var(--signal); }
-.key-gen { background: var(--generated); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.hero-shot { margin: 0; }
+.hero-shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; border: 1px solid var(--grid); border-radius: 10px; background: var(--ink); }
+.hero-shot figcaption { margin-top: 12px; font-size: 0.92rem; color: var(--ink-soft); max-width: 44ch; }
 .hero-clock { margin-left: auto; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 
-.hero-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--grid); color: var(--ink-soft); font-size: 0.98rem; }
-
-/* The single orchestrated moment: one sweep across the diagram on load */
-@media (prefers-reduced-motion: no-preference) {
-  .timing-sweep { animation: sweep 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s both; }
-  @keyframes sweep {
-    from { transform: translateX(0); opacity: 1; }
-    90% { opacity: 1; }
-    to { transform: translateX(1200px); opacity: 0; }
-  }
-}
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: clamp(40px, 6vw, 72px); padding-top: 20px; border-top: 1px solid var(--grid); color: var(--ink-soft); font-size: 0.98rem; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--grid); }
@@ -296,6 +277,8 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--paper
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-title { max-width: 22ch; }
   .domains-grid { grid-template-columns: repeat(2, 1fr); }
   .domain-card:nth-child(2) { border-right: 0; margin-right: 0; }
   .domain-card:nth-child(n+3) { border-top: 1px solid var(--grid); }
@@ -321,7 +304,6 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--paper
   .domain-card:first-child { border-top: 0; }
   .analytics-grid { grid-template-columns: 1fr; }
   .hero-cta-group .btn { flex: 1 1 auto; }
-  .timing-label { font-size: 36px; }
   .terminal-input-row { flex-wrap: wrap; }
   .prompt-label { width: 100%; }
   .terminal-body { height: 300px; }
