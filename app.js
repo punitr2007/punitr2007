@@ -1,10 +1,9 @@
 /**
  * Punit Ranjan (@punitr2007) - Interactive Showcase Logic
- * Features: Typewriter, Terminal Emulator, Live Filtering, GitHub API sync, Modals, Toasts
+ * Features: Terminal Emulator, Live Filtering, GitHub API sync, Modals, Toasts
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initTypewriter();
   initLiveClock();
   initHeaderScroll();
   initSkillsFilter();
@@ -14,55 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initClipboardActions();
   initGithubStats();
 });
-
-/* --------------------------------------------------------------------------
-   1. Typewriter Effect
-   -------------------------------------------------------------------------- */
-const typewriterPhrases = [
-  "Systems & Multimedia Software Engineer",
-  "Tauri v2 + Rust + Modern C++ Developer",
-  "Real-Time AI Video Interpolation (mpv/Vulkan)",
-  "Hardware EDA & Digital Circuit Tooling",
-  "Building High-Performance Desktop & Web Apps"
-];
-
-function initTypewriter() {
-  const el = document.getElementById('typewriter');
-  if (!el) return;
-
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  const typeSpeed = 50;
-  const deleteSpeed = 25;
-  const pauseDelay = 2200;
-
-  function type() {
-    const current = typewriterPhrases[phraseIndex];
-    if (isDeleting) {
-      el.textContent = current.substring(0, charIndex - 1);
-      charIndex--;
-    } else {
-      el.textContent = current.substring(0, charIndex + 1);
-      charIndex++;
-    }
-
-    let timeout = isDeleting ? deleteSpeed : typeSpeed;
-
-    if (!isDeleting && charIndex === current.length) {
-      timeout = pauseDelay;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % typewriterPhrases.length;
-      timeout = 400;
-    }
-
-    setTimeout(type, timeout);
-  }
-
-  type();
-}
 
 /* --------------------------------------------------------------------------
    2. Live Clock (IST Timezone)

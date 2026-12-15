@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,7 @@
   <meta property="og:title" content="Punit Ranjan | Systems & Multimedia Developer" />
   <meta property="og:description" content="Explore open-source systems engineering, AI video interpolation, hardware EDA tooling, and desktop applications by Punit Ranjan." />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
   <meta property="og:url" content="https://punitr2007.github.io/punitr2007/" />
   
   <title>Punit Ranjan (@punitr2007) — Systems &amp; Multimedia Engineer</title>
@@ -16,49 +17,44 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E1A22'/%3E%3Cpath d='M8 44h10V20h12v24h10V20h16' fill='none' stroke='%23E8590C' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#E8EDEF" />
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <a class="skip-link" href="#about">Skip to content</a>
 
   <!-- Navigation Header -->
   <header class="site-header" id="navbar">
     <div class="nav-container">
       <a href="#hero" class="brand-logo" aria-label="Home">
-        <span class="brand-badge">⚡</span>
-        <span class="brand-name">punitr2007<span class="brand-dot">.dev</span></span>
+        <span class="brand-name">Punit Ranjan</span>
       </a>
 
       <nav class="nav-menu" id="navMenu">
         <ul class="nav-links">
-          <li><a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> About</a></li>
-          <li><a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> Tech Stack</a></li>
-          <li><a href="#projects" class="nav-link"><i class="fa-solid fa-layer-group"></i> Projects</a></li>
-          <li><a href="#terminal" class="nav-link"><i class="fa-solid fa-terminal"></i> Terminal</a></li>
-          <li><a href="#analytics" class="nav-link"><i class="fa-solid fa-chart-line"></i> Activity</a></li>
-          <li><a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Tools</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#terminal" class="nav-link">Terminal</a></li>
+          <li><a href="#analytics" class="nav-link">Activity</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <button id="terminalToggleBtn" class="btn-icon" title="Toggle Interactive Terminal (Alt+T or ` key)" aria-label="Open Terminal">
           <i class="fa-solid fa-terminal"></i>
-          <span class="kbd-hint">Alt+T / `</span>
         </button>
         <a href="https://github.com/punitr2007" target="_blank" rel="noopener noreferrer" class="btn-github-pill" aria-label="GitHub Profile">
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
-          <span class="github-star-count" id="headerStarCount"><i class="fa-solid fa-star"></i></span>
+          
         </a>
         <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu">
           <i class="fa-solid fa-bars"></i>
@@ -70,111 +66,45 @@
   <main>
     <!-- Hero Section -->
     <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill" id="statusPill">
-            <span class="pulse-indicator"></span>
-            <span class="status-text">Available for Systems &amp; Low-Level Engineering</span>
-          </div>
-
-          <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text">Punit Ranjan</span>
-          </h1>
-
-          <div class="typewriter-container">
-            <span class="type-prefix">&gt; </span>
-            <span class="typewriter-text" id="typewriter"></span>
-            <span class="cursor">_</span>
-          </div>
-
-          <p class="hero-description">
-            Undergraduate engineer at <b>NSUT Delhi</b> passionate about high-performance software. Crafting native desktop applications with <b>Tauri v2 + Rust</b>, real-time <b>AI video frame interpolation</b> engines for <b>mpv</b>, hardware <b>EDA workstations</b>, and snappy modern web systems.
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary">
-              <i class="fa-solid fa-rocket"></i> Explore Projects
-            </a>
-            <a href="#terminal" class="btn btn-secondary">
-              <i class="fa-solid fa-terminal"></i> Launch Terminal
-            </a>
-            <button class="btn btn-outline copy-email-btn" data-email="punitr2007@gmail.com" title="Click to copy email">
-              <i class="fa-solid fa-copy"></i> Copy Email
-            </button>
-          </div>
-
-          <div class="hero-social-strip">
-            <a href="https://github.com/punitr2007" target="_blank" rel="noopener noreferrer" class="social-chip" title="GitHub">
-              <i class="fa-brands fa-github"></i> <span>punitr2007</span>
-            </a>
-            <a href="https://www.linkedin.com/in/punit-ranjan-53088028a" target="_blank" rel="noopener noreferrer" class="social-chip" title="LinkedIn">
-              <i class="fa-brands fa-linkedin"></i> <span>Punit Ranjan</span>
-            </a>
-            <a href="mailto:punitr2007@gmail.com" class="social-chip" title="Direct Email">
-              <i class="fa-solid fa-envelope"></i> <span>punitr2007@gmail.com</span>
-            </a>
-            <span class="social-chip location-chip">
-              <i class="fa-solid fa-location-dot"></i> <span>Delhi, India</span>
-            </span>
-          </div>
+      <div class="container">
+        <p class="hero-meta" id="statusPill">
+          <span class="pulse-indicator" aria-hidden="true"></span>
+          <span class="status-text">Open to systems and low-level engineering work</span>
+        </p>
+        <h1 class="hero-title">Punit Ranjan builds fast native software for video, hardware design and the web.</h1>
+        <p class="hero-description">
+          Engineering undergraduate at NSUT Delhi. I write Rust, C++ and Python for desktop tools, real-time AI frame interpolation in <b>mpv</b>, and HDL simulators that show you the waveform as it runs.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn btn-primary">See projects</a>
+          <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          <button class="btn btn-ghost copy-email-btn" data-email="punitr2007@gmail.com">Copy email</button>
         </div>
 
-        <div class="hero-visual">
-          <div class="profile-card-glass">
-            <div class="profile-card-header">
-              <div class="window-controls">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <div class="window-title">punit@archlinux: ~</div>
-            </div>
-            
-            <div class="profile-card-body">
-              <div class="avatar-wrapper">
-                <div class="avatar-glow"></div>
-                <div class="avatar-placeholder">
-                  <span class="avatar-initials">PR</span>
-                </div>
-              </div>
+        <figure class="timing" aria-label="Timing diagram: a 24 fps source signal in blue, and the same signal at 120 fps in orange with four generated frames between every source frame">
+          <svg viewBox="0 0 1200 270" role="img" preserveAspectRatio="xMidYMid meet">
+            <g class="timing-grid">
+              <line x1="0" y1="14" x2="0" y2="258"/><line x1="100" y1="14" x2="100" y2="258"/><line x1="200" y1="14" x2="200" y2="258"/><line x1="300" y1="14" x2="300" y2="258"/><line x1="400" y1="14" x2="400" y2="258"/><line x1="500" y1="14" x2="500" y2="258"/><line x1="600" y1="14" x2="600" y2="258"/><line x1="700" y1="14" x2="700" y2="258"/><line x1="800" y1="14" x2="800" y2="258"/><line x1="900" y1="14" x2="900" y2="258"/><line x1="1000" y1="14" x2="1000" y2="258"/><line x1="1100" y1="14" x2="1100" y2="258"/><line x1="1200" y1="14" x2="1200" y2="258"/>
+            </g>
+            <text class="timing-label" x="0" y="26">source, 24 fps</text>
+            <path class="trace trace-src" d="M0 96 H0 V56 H50 V96 H100 H100 V56 H150 V96 H200 H200 V56 H250 V96 H300 H300 V56 H350 V96 H400 H400 V56 H450 V96 H500 H500 V56 H550 V96 H600 H600 V56 H650 V96 H700 H700 V56 H750 V96 H800 H800 V56 H850 V96 H900 H900 V56 H950 V96 H1000 H1000 V56 H1050 V96 H1100 H1100 V56 H1150 V96 H1200"/>
+            <text class="timing-label" x="0" y="136">after interpolation, 120 fps</text>
+            <path class="trace trace-gen" d="M0 206 H0 V166 H10 V206 H20 H20 V166 H30 V206 H40 H40 V166 H50 V206 H60 H60 V166 H70 V206 H80 H80 V166 H90 V206 H100 H100 V166 H110 V206 H120 H120 V166 H130 V206 H140 H140 V166 H150 V206 H160 H160 V166 H170 V206 H180 H180 V166 H190 V206 H200 H200 V166 H210 V206 H220 H220 V166 H230 V206 H240 H240 V166 H250 V206 H260 H260 V166 H270 V206 H280 H280 V166 H290 V206 H300 H300 V166 H310 V206 H320 H320 V166 H330 V206 H340 H340 V166 H350 V206 H360 H360 V166 H370 V206 H380 H380 V166 H390 V206 H400 H400 V166 H410 V206 H420 H420 V166 H430 V206 H440 H440 V166 H450 V206 H460 H460 V166 H470 V206 H480 H480 V166 H490 V206 H500 H500 V166 H510 V206 H520 H520 V166 H530 V206 H540 H540 V166 H550 V206 H560 H560 V166 H570 V206 H580 H580 V166 H590 V206 H600 H600 V166 H610 V206 H620 H620 V166 H630 V206 H640 H640 V166 H650 V206 H660 H660 V166 H670 V206 H680 H680 V166 H690 V206 H700 H700 V166 H710 V206 H720 H720 V166 H730 V206 H740 H740 V166 H750 V206 H760 H760 V166 H770 V206 H780 H780 V166 H790 V206 H800 H800 V166 H810 V206 H820 H820 V166 H830 V206 H840 H840 V166 H850 V206 H860 H860 V166 H870 V206 H880 H880 V166 H890 V206 H900 H900 V166 H910 V206 H920 H920 V166 H930 V206 H940 H940 V166 H950 V206 H960 H960 V166 H970 V206 H980 H980 V166 H990 V206 H1000 H1000 V166 H1010 V206 H1020 H1020 V166 H1030 V206 H1040 H1040 V166 H1050 V206 H1060 H1060 V166 H1070 V206 H1080 H1080 V166 H1090 V206 H1100 H1100 V166 H1110 V206 H1120 H1120 V166 H1130 V206 H1140 H1140 V166 H1150 V206 H1160 H1160 V166 H1170 V206 H1180 H1180 V166 H1190 V206 H1200"/>
+            <g class="timing-sweep"><line x1="0" y1="8" x2="0" y2="262"/></g>
+          </svg>
+          <figcaption>
+            <span class="key key-src"></span>Real frames
+            <span class="key key-gen"></span>Generated frames
+            <span class="hero-clock" id="liveTime">IST --:--:--</span>
+          </figcaption>
+        </figure>
 
-              <div class="profile-meta">
-                <h3 class="profile-name">Punit Ranjan</h3>
-                <p class="profile-handle">@punitr2007</p>
-                <div class="profile-tags">
-                  <span class="tag tag-amber">Systems</span>
-                  <span class="tag tag-cyan">Rust / C++</span>
-                  <span class="tag tag-purple">Multimedia</span>
-                  <span class="tag tag-green">EDA</span>
-                </div>
-              </div>
-
-              <div class="quick-stats-grid">
-                <div class="stat-box">
-                  <span class="stat-number" id="heroReposCount">8+</span>
-                  <span class="stat-label">Core Repos</span>
-                </div>
-                <div class="stat-box">
-                  <span class="stat-number" id="heroStarsCount">★ Live</span>
-                  <span class="stat-label">GitHub Stars</span>
-                </div>
-                <div class="stat-box">
-                  <span class="stat-number">100%</span>
-                  <span class="stat-label">Open Source</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="profile-card-footer">
-              <div class="live-clock">
-                <i class="fa-regular fa-clock"></i> <span id="liveTime">IST --:--:--</span>
-              </div>
-              <div class="system-tag">
-                <i class="fa-brands fa-linux"></i> Linux 6.x x86_64
-              </div>
-            </div>
-          </div>
-        </div>
+        <ul class="hero-links">
+          <li><a href="https://github.com/punitr2007" target="_blank" rel="noopener noreferrer">GitHub <span id="heroReposCount">8+</span> repos</a></li>
+          <li><a href="https://www.linkedin.com/in/punit-ranjan-53088028a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="mailto:punitr2007@gmail.com">punitr2007@gmail.com</a></li>
+          <li>New Delhi, India</li>
+        </ul>
       </div>
     </section>
 
@@ -182,16 +112,12 @@
     <section class="section about-section" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge"><i class="fa-solid fa-compass"></i> Focus Areas</span>
-          <h2 class="section-title">Engineering What Matters</h2>
-          <p class="section-subtitle">Bridging the gap between low-level hardware abstraction and smooth, ergonomic application interfaces.</p>
+          <h2 class="section-title">What I work on</h2>
+          <p class="section-subtitle">Four areas, one habit: keep the hot path small and the interface quick.</p>
         </div>
 
         <div class="domains-grid">
           <div class="domain-card">
-            <div class="domain-icon-box icon-rust">
-              <i class="fa-solid fa-gear"></i>
-            </div>
             <h3 class="domain-title">Systems &amp; Native Desktop</h3>
             <p class="domain-desc">
               Building memory-safe, lightweight, sub-second startup desktop applications using <b>Tauri v2 + Rust</b>, <b>Modern C++</b>, and <b>GTK/Linux</b> toolchains with native OS integration.
@@ -205,9 +131,6 @@
           </div>
 
           <div class="domain-card">
-            <div class="domain-icon-box icon-media">
-              <i class="fa-solid fa-film"></i>
-            </div>
             <h3 class="domain-title">Real-Time Multimedia &amp; AI</h3>
             <p class="domain-desc">
               High-throughput video processing pipelines utilizing <b>mpv</b>, <b>VapourSynth</b>, <b>FFmpeg</b>, and deep learning <b>RIFE AI</b> via <b>ncnn-Vulkan</b> and custom GLSL shaders.
@@ -221,9 +144,6 @@
           </div>
 
           <div class="domain-card">
-            <div class="domain-icon-box icon-eda">
-              <i class="fa-solid fa-microchip"></i>
-            </div>
             <h3 class="domain-title">Hardware EDA &amp; Digital Logic</h3>
             <p class="domain-desc">
               Designing electronic design automation environments for <b>SystemVerilog</b>, <b>Verilog</b>, and <b>VHDL</b> with real-time waveform inspection, syntax parsing, and simulation.
@@ -237,9 +157,6 @@
           </div>
 
           <div class="domain-card">
-            <div class="domain-icon-box icon-web">
-              <i class="fa-solid fa-bolt"></i>
-            </div>
             <h3 class="domain-title">Modern Full-Stack &amp; WebApps</h3>
             <p class="domain-desc">
               Crafting responsive web applications with <b>Next.js 15</b>, <b>React 19</b>, <b>TypeScript</b>, and <b>WASM</b> featuring sub-10ms fuzzy indexing and instant client-side execution.
@@ -259,241 +176,192 @@
     <section class="section skills-section" id="skills">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge"><i class="fa-solid fa-layer-group"></i> Technologies</span>
-          <h2 class="section-title">Tech Stack &amp; Tooling</h2>
-          <p class="section-subtitle">A curated view of languages, runtimes, hardware frameworks, and systems libraries I build with.</p>
+          <h2 class="section-title">Tools I use</h2>
+          <p class="section-subtitle">Languages, libraries and tooling, grouped the way I reach for them.</p>
         </div>
 
         <!-- Category Filters -->
         <div class="tech-filter-bar">
-          <button class="tech-filter-btn active" data-filter="all">All Stack</button>
+          <button class="tech-filter-btn active" data-filter="all">All</button>
           <button class="tech-filter-btn" data-filter="languages">Languages</button>
-          <button class="tech-filter-btn" data-filter="systems">Systems &amp; Media</button>
-          <button class="tech-filter-btn" data-filter="eda">EDA &amp; Hardware</button>
-          <button class="tech-filter-btn" data-filter="frameworks">Frameworks &amp; Web</button>
-          <button class="tech-filter-btn" data-filter="devops">Linux &amp; Tools</button>
+          <button class="tech-filter-btn" data-filter="systems">Systems and media</button>
+          <button class="tech-filter-btn" data-filter="eda">Hardware</button>
+          <button class="tech-filter-btn" data-filter="frameworks">Frameworks</button>
+          <button class="tech-filter-btn" data-filter="devops">Linux and tools</button>
         </div>
 
         <div class="skills-grid" id="skillsContainer">
           <!-- Languages -->
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
             <div class="skill-info">
               <h4>C / C++</h4>
               <span>Systems &amp; High Perf</span>
             </div>
-            <div class="skill-level"><span style="width: 90%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-brands fa-rust"></i></div>
             <div class="skill-info">
               <h4>Rust</h4>
               <span>Tauri v2 &amp; Memory Safety</span>
             </div>
-            <div class="skill-level"><span style="width: 88%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-brands fa-python"></i></div>
             <div class="skill-info">
               <h4>Python</h4>
               <span>Automation, Media &amp; ML</span>
             </div>
-            <div class="skill-level"><span style="width: 92%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
             <div class="skill-info">
               <h4>TypeScript / JS</h4>
               <span>Modern Web &amp; Tooling</span>
             </div>
-            <div class="skill-level"><span style="width: 90%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
             <div class="skill-info">
               <h4>SystemVerilog / Verilog</h4>
               <span>Digital Circuit Modeling</span>
             </div>
-            <div class="skill-level"><span style="width: 85%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-solid fa-memory"></i></div>
             <div class="skill-info">
               <h4>VHDL</h4>
               <span>Hardware Description</span>
             </div>
-            <div class="skill-level"><span style="width: 82%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-solid fa-moon"></i></div>
             <div class="skill-info">
               <h4>Lua</h4>
               <span>mpv Scripting &amp; Engine Ext</span>
             </div>
-            <div class="skill-level"><span style="width: 85%"></span></div>
           </div>
 
           <div class="skill-item" data-category="languages">
-            <div class="skill-icon"><i class="fa-solid fa-terminal"></i></div>
             <div class="skill-info">
               <h4>Bash / Shell</h4>
               <span>Linux Workflow Automation</span>
             </div>
-            <div class="skill-level"><span style="width: 92%"></span></div>
           </div>
 
           <!-- Systems & Media -->
           <div class="skill-item" data-category="systems">
-            <div class="skill-icon"><i class="fa-solid fa-play"></i></div>
             <div class="skill-info">
               <h4>mpv &amp; libmpv</h4>
               <span>Advanced Media Engine</span>
             </div>
-            <div class="skill-level"><span style="width: 95%"></span></div>
           </div>
 
           <div class="skill-item" data-category="systems">
-            <div class="skill-icon"><i class="fa-solid fa-sliders"></i></div>
             <div class="skill-info">
               <h4>VapourSynth</h4>
               <span>Video Filtering Core</span>
             </div>
-            <div class="skill-level"><span style="width: 90%"></span></div>
           </div>
 
           <div class="skill-item" data-category="systems">
-            <div class="skill-icon"><i class="fa-solid fa-file-video"></i></div>
             <div class="skill-info">
               <h4>FFmpeg</h4>
               <span>Transcoding &amp; Pipelines</span>
             </div>
-            <div class="skill-level"><span style="width: 92%"></span></div>
           </div>
 
           <div class="skill-item" data-category="systems">
-            <div class="skill-icon"><i class="fa-solid fa-cube"></i></div>
             <div class="skill-info">
               <h4>Vulkan / GLSL</h4>
               <span>Hardware Acceleration</span>
             </div>
-            <div class="skill-level"><span style="width: 80%"></span></div>
           </div>
 
           <div class="skill-item" data-category="systems">
-            <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
             <div class="skill-info">
               <h4>RIFE AI / ncnn</h4>
               <span>Neural Frame Generation</span>
             </div>
-            <div class="skill-level"><span style="width: 88%"></span></div>
           </div>
 
           <!-- EDA & Hardware -->
           <div class="skill-item" data-category="eda">
-            <div class="skill-icon"><i class="fa-solid fa-wave-square"></i></div>
             <div class="skill-info">
               <h4>Icarus Verilog</h4>
               <span>Simulation Engine</span>
             </div>
-            <div class="skill-level"><span style="width: 90%"></span></div>
           </div>
 
           <div class="skill-item" data-category="eda">
-            <div class="skill-icon"><i class="fa-solid fa-chart-simple"></i></div>
             <div class="skill-info">
               <h4>GTKWave</h4>
               <span>VCD Waveform Analysis</span>
             </div>
-            <div class="skill-level"><span style="width: 88%"></span></div>
           </div>
 
           <div class="skill-item" data-category="eda">
-            <div class="skill-icon"><i class="fa-solid fa-network-wired"></i></div>
             <div class="skill-info">
               <h4>Verilator &amp; GHDL</h4>
               <span>Compilation &amp; Linting</span>
             </div>
-            <div class="skill-level"><span style="width: 82%"></span></div>
           </div>
 
           <!-- Frameworks & Web -->
           <div class="skill-item" data-category="frameworks">
-            <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
             <div class="skill-info">
               <h4>React 19 &amp; Vite</h4>
               <span>Modern Reactive UIs</span>
             </div>
-            <div class="skill-level"><span style="width: 92%"></span></div>
           </div>
 
           <div class="skill-item" data-category="frameworks">
-            <div class="skill-icon"><i class="fa-solid fa-n"></i></div>
             <div class="skill-info">
               <h4>Next.js 15</h4>
               <span>SSR &amp; Server Actions</span>
             </div>
-            <div class="skill-level"><span style="width: 88%"></span></div>
           </div>
 
           <div class="skill-item" data-category="frameworks">
-            <div class="skill-icon"><i class="fa-solid fa-window-maximize"></i></div>
             <div class="skill-info">
               <h4>Tauri v2</h4>
               <span>Lightweight Rust Desktop</span>
             </div>
-            <div class="skill-level"><span style="width: 90%"></span></div>
           </div>
 
           <div class="skill-item" data-category="frameworks">
-            <div class="skill-icon"><i class="fa-solid fa-wind"></i></div>
             <div class="skill-info">
               <h4>Tailwind CSS</h4>
               <span>Utility-First Design</span>
             </div>
-            <div class="skill-level"><span style="width: 95%"></span></div>
           </div>
 
           <!-- DevOps & Tools -->
           <div class="skill-item" data-category="devops">
-            <div class="skill-icon"><i class="fa-brands fa-linux"></i></div>
             <div class="skill-info">
               <h4>Arch Linux</h4>
               <span>Primary Development OS</span>
             </div>
-            <div class="skill-level"><span style="width: 96%"></span></div>
           </div>
 
           <div class="skill-item" data-category="devops">
-            <div class="skill-icon"><i class="fa-brands fa-git-alt"></i></div>
             <div class="skill-info">
               <h4>Git &amp; GitHub Actions</h4>
               <span>CI/CD &amp; Versioning</span>
             </div>
-            <div class="skill-level"><span style="width: 92%"></span></div>
           </div>
 
           <div class="skill-item" data-category="devops">
-            <div class="skill-icon"><i class="fa-solid fa-font"></i></div>
             <div class="skill-info">
               <h4>Tesseract OCR</h4>
               <span>Document Extraction</span>
             </div>
-            <div class="skill-level"><span style="width: 88%"></span></div>
           </div>
 
           <div class="skill-item" data-category="devops">
-            <div class="skill-icon"><i class="fa-solid fa-cube"></i></div>
             <div class="skill-info">
               <h4>WebAssembly (WASM)</h4>
               <span>Client-Side Runtimes</span>
             </div>
-            <div class="skill-level"><span style="width: 82%"></span></div>
           </div>
         </div>
       </div>
@@ -503,25 +371,23 @@
     <section class="section projects-section" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge"><i class="fa-solid fa-rocket"></i> Portfolio</span>
           <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Real-world software built for high efficiency, productivity, and developer delight.</p>
+          <p class="section-subtitle">Eight open-source repositories. Filter by area or search by technology.</p>
         </div>
 
         <!-- Project Controls: Search & Category Pills -->
         <div class="project-controls">
           <div class="project-search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="projectSearch" placeholder="Search by name, tech (e.g., Rust, mpv, Verilog, Next.js)..." />
-            <button id="clearSearchBtn" class="clear-search" style="display:none;" title="Clear search">&times;</button>
+            <input type="text" id="projectSearch" placeholder="Search projects or technologies, such as Rust or mpv" aria-label="Search projects" />
+            <button id="clearSearchBtn" class="clear-search" style="display:none;" title="Clear search" aria-label="Clear search">&times;</button>
           </div>
 
           <div class="project-category-pills" id="projectPills">
             <button class="proj-pill active" data-filter="all">All (8)</button>
-            <button class="proj-pill" data-filter="systems">Systems &amp; Media</button>
-            <button class="proj-pill" data-filter="desktop">Desktop &amp; EDA</button>
-            <button class="proj-pill" data-filter="web">Web &amp; Portals</button>
-            <button class="proj-pill" data-filter="tools">Tools &amp; Archives</button>
+            <button class="proj-pill" data-filter="systems">Systems and media</button>
+            <button class="proj-pill" data-filter="desktop">Desktop and EDA</button>
+            <button class="proj-pill" data-filter="web">Web</button>
+            <button class="proj-pill" data-filter="tools">Tools and archives</button>
           </div>
         </div>
 
@@ -532,17 +398,16 @@
           <article class="project-card" data-category="desktop" data-tags="tauri rust verilog vhdl monaco wasm typescript react systemverilog">
             <div class="project-card-banner">
               <img src="assets/verilog_preview.png" alt="HDL EDA Studio Preview" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/punitr2007/Verilog_Tool/main/assets/preview.png';" />
-              <div class="banner-badge badge-rust">Tauri v2 + Rust</div>
             </div>
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/Verilog_Tool" target="_blank" rel="noopener noreferrer">
-                    HDL EDA Studio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    HDL EDA Studio
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/Verilog_Tool"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/Verilog_Tool"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -558,10 +423,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/Verilog_Tool" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="verilog_tool">
-                  <i class="fa-solid fa-circle-info"></i> Architecture
+                  Architecture
                 </button>
               </div>
             </div>
@@ -569,22 +434,16 @@
 
           <!-- Project 2: SmartPlayer -->
           <article class="project-card" data-category="systems" data-tags="python mpv vapoursynth vulkan rife ai linux glsl shaders lua">
-            <div class="project-card-banner banner-gradient-media">
-              <div class="banner-abstract-icon">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>48 / 60 / 120+ FPS AI Engine</span>
-              </div>
-              <div class="banner-badge badge-amber">Real-Time AI</div>
-            </div>
+            
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/SmartPlayer" target="_blank" rel="noopener noreferrer">
-                    SmartPlayer <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    SmartPlayer
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/SmartPlayer"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/SmartPlayer"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -600,10 +459,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/SmartPlayer" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="smartplayer">
-                  <i class="fa-solid fa-circle-info"></i> Specs
+                  Specs
                 </button>
               </div>
             </div>
@@ -611,22 +470,16 @@
 
           <!-- Project 3: Lossless Scaling mpv -->
           <article class="project-card" data-category="systems" data-tags="vulkan mpv linux arch bash shell wayland x11 shaders lsfg">
-            <div class="project-card-banner banner-gradient-vulkan">
-              <div class="banner-abstract-icon">
-                <i class="fa-solid fa-bolt-lightning"></i>
-                <span>Vulkan Swapchain LSFG</span>
-              </div>
-              <div class="banner-badge badge-cyan">Native Vulkan</div>
-            </div>
+            
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/lsfg-mpv-interpolation-configs" target="_blank" rel="noopener noreferrer">
-                    Lossless Scaling (lsfg-vk) for mpv <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Lossless Scaling (lsfg-vk) for mpv
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/lsfg-mpv-interpolation-configs"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/lsfg-mpv-interpolation-configs"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -641,10 +494,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/lsfg-mpv-interpolation-configs" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="lsfg_mpv">
-                  <i class="fa-solid fa-circle-info"></i> Architecture
+                  Architecture
                 </button>
               </div>
             </div>
@@ -654,17 +507,16 @@
           <article class="project-card" data-category="desktop" data-tags="react vite typescript latex mathlive pdf splitview tailwind">
             <div class="project-card-banner">
               <img src="assets/mathstudio.png" alt="MathStudio Preview" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/punitr2007/mathstudio/main/src/assets/hero.png';" />
-              <div class="banner-badge badge-cyan">React 19 + TypeScript</div>
             </div>
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/mathstudio" target="_blank" rel="noopener noreferrer">
-                    MathStudio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    MathStudio
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/mathstudio"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/mathstudio"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -679,10 +531,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/mathstudio" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="mathstudio">
-                  <i class="fa-solid fa-circle-info"></i> Details
+                  Details
                 </button>
               </div>
             </div>
@@ -690,22 +542,16 @@
 
           <!-- Project 5: IMS NSUT Modern Portal -->
           <article class="project-card" data-category="web" data-tags="nextjs typescript tailwind scraper search ocr nsut student attendance">
-            <div class="project-card-banner banner-gradient-nextjs">
-              <div class="banner-abstract-icon">
-                <i class="fa-solid fa-building-columns"></i>
-                <span>10,000+ Circulars &amp; Analytics</span>
-              </div>
-              <div class="banner-badge badge-purple">Next.js 15</div>
-            </div>
+            
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/ims_app" target="_blank" rel="noopener noreferrer">
-                    IMS NSUT Portal &amp; Notice Engine <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    IMS NSUT Portal &amp; Notice Engine
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/ims_app"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/ims_app"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -720,10 +566,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/ims_app" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="ims_app">
-                  <i class="fa-solid fa-circle-info"></i> Architecture
+                  Architecture
                 </button>
               </div>
             </div>
@@ -733,17 +579,16 @@
           <article class="project-card" data-category="tools" data-tags="python ocr tesseract regex pillow pdf sorting heuristics">
             <div class="project-card-banner">
               <img src="assets/pdftools.png" alt="PDFtools Preview" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/punitr2007/PDFtools/main/Images/Screenshot_20260912_160832.png';" />
-              <div class="banner-badge badge-green">OCR &amp; Sorting</div>
             </div>
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/PDFtools" target="_blank" rel="noopener noreferrer">
-                    PDFtools: Smart Image-to-Sorted-PDF <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    PDFtools: Smart Image-to-Sorted-PDF
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/PDFtools"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/PDFtools"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -758,10 +603,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/PDFtools" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="pdftools">
-                  <i class="fa-solid fa-circle-info"></i> Details
+                  Details
                 </button>
               </div>
             </div>
@@ -771,17 +616,16 @@
           <article class="project-card" data-category="desktop" data-tags="python gtk ffmpeg media cd dvd vcd ripping appimage linux">
             <div class="project-card-banner">
               <img src="assets/discmaster.png" alt="DiscMaster Preview" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/punitr2007/Discmaster/main/assets/discmaster.png';" />
-              <div class="banner-badge badge-amber">Desktop App</div>
             </div>
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/Discmaster" target="_blank" rel="noopener noreferrer">
-                    DiscMaster <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    DiscMaster
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/Discmaster"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/Discmaster"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -796,10 +640,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/Discmaster" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="discmaster">
-                  <i class="fa-solid fa-circle-info"></i> Specs
+                  Specs
                 </button>
               </div>
             </div>
@@ -807,22 +651,16 @@
 
           <!-- Project 8: Study-Material -->
           <article class="project-card" data-category="tools" data-tags="academic nsut notes pyqs ocr engineering signals circuits math">
-            <div class="project-card-banner banner-gradient-academic">
-              <div class="banner-abstract-icon">
-                <i class="fa-solid fa-book-bookmark"></i>
-                <span>Semester 3 Complete Archive</span>
-              </div>
-              <div class="banner-badge badge-blue">Academic Archive</div>
-            </div>
+            
             <div class="project-card-body">
               <div class="project-card-header">
                 <h3 class="project-title">
                   <a href="https://github.com/punitr2007/Study-Material" target="_blank" rel="noopener noreferrer">
-                    NSUT Engineering Archive <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    NSUT Engineering Archive
                   </a>
                 </h3>
                 <div class="repo-meta-badges">
-                  <span class="meta-badge stars" data-repo="punitr2007/Study-Material"><i class="fa-solid fa-star"></i> <span class="count">★</span></span>
+                  <span class="meta-badge stars" data-repo="punitr2007/Study-Material"><i class="fa-solid fa-star" aria-hidden="true"></i> <span class="count">–</span></span>
                 </div>
               </div>
               <p class="project-desc">
@@ -837,10 +675,10 @@
               </div>
               <div class="project-card-actions">
                 <a href="https://github.com/punitr2007/Study-Material" target="_blank" rel="noopener noreferrer" class="btn-card primary">
-                  <i class="fa-brands fa-github"></i> Source Code
+                  Source code
                 </a>
                 <button class="btn-card secondary open-modal-btn" data-project="study_material">
-                  <i class="fa-solid fa-circle-info"></i> Contents
+                  Contents
                 </button>
               </div>
             </div>
@@ -854,48 +692,40 @@
     <section class="section terminal-section" id="terminal">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge"><i class="fa-solid fa-terminal"></i> Interactive Shell</span>
-          <h2 class="section-title">Developer Terminal</h2>
-          <p class="section-subtitle">Prefer the command line? Run commands to inspect repos, skills, or view neofetch system info.</p>
+          <h2 class="section-title">Terminal</h2>
+          <p class="section-subtitle">Prefer the command line? Type help, or press Alt+T from anywhere on the page.</p>
         </div>
 
         <div class="terminal-container">
           <div class="terminal-header">
             <div class="terminal-dots">
-              <span class="dot red" title="Close" id="termDotRed"></span>
-              <span class="dot yellow" title="Minimize"></span>
-              <span class="dot green" title="Maximize"></span>
+              <span class="dot red" id="termDotRed" aria-hidden="true"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
             </div>
             <div class="terminal-tab">
-              <i class="fa-solid fa-code"></i> punit@punitr2007-workstation:~ (zsh)
+              punit@archlinux: ~
             </div>
             <div class="terminal-controls">
-              <button id="clearTermBtn" title="Clear screen (Ctrl+L)"><i class="fa-solid fa-eraser"></i></button>
+              <button id="clearTermBtn" title="Clear screen (Ctrl+L)" aria-label="Clear screen">Clear</button>
             </div>
           </div>
 
           <div class="terminal-body" id="terminalOutput">
-            <div class="term-line banner-line">
-              <pre class="ascii-art">
+            <div class="term-line banner-line"><pre class="ascii-art">
   ____             _ _     ____             _             
  |  _ \ _   _ _ __ (_) |_  |  _ \ __ _ _ __ (_) __ _ _ __  
  | |_) | | | | '_ \| | __| | |_) / _` | '_ \| |/ _` | '_ \ 
  |  __/| |_| | | | | | |_  |  _ < (_| | | | | | (_| | | | |
  |_|    \__,_|_| |_|_|\__| |_| \_\__,_|_| |_|/ |\__,_|_| |_|
-                                            |__/            
-              </pre>
-            </div>
-            <div class="term-line">
-              Welcome to Punit Ranjan's Interactive Portfolio Shell (v2.4.0).
-            </div>
-            <div class="term-line text-dim">
-              Type <span class="term-cmd" data-cmd="help">help</span> to view available commands, or click any command to run: <span class="term-cmd" data-cmd="neofetch">neofetch</span>, <span class="term-cmd" data-cmd="projects">projects</span>, <span class="term-cmd" data-cmd="skills">skills</span>.
-            </div>
+                                            |__/            </pre></div>
+            <div class="term-line">Welcome to Punit Ranjan's portfolio shell.</div>
+            <div class="term-line text-dim">Type <span class="term-cmd" data-cmd="help">help</span> to list commands, or click one: <span class="term-cmd" data-cmd="neofetch">neofetch</span>, <span class="term-cmd" data-cmd="projects">projects</span>, <span class="term-cmd" data-cmd="skills">skills</span>.</div>
             <div class="term-divider"></div>
           </div>
 
           <div class="terminal-quick-chips">
-            <span class="chips-label"><i class="fa-solid fa-play"></i> Quick Run:</span>
+            <span class="chips-label">Try:</span>
             <button type="button" class="term-chip" data-cmd="help">help</button>
             <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
             <button type="button" class="term-chip" data-cmd="projects">projects</button>
@@ -909,9 +739,9 @@
             <label for="terminalInput" class="prompt-label">
               <span class="prompt-user">punit</span><span class="prompt-at">@</span><span class="prompt-host">archlinux</span>:<span class="prompt-path">~</span><span class="prompt-char">$</span>
             </label>
-            <input type="text" id="terminalInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type command &amp; press Enter (e.g. skills, neofetch)..." />
+            <input type="text" id="terminalInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type a command and press Enter" aria-label="Terminal command" />
             <button type="submit" class="term-run-btn" title="Run command (Enter)">
-              <i class="fa-solid fa-arrow-turn-down fa-rotate-90"></i>
+              Run
             </button>
           </form>
         </div>
@@ -922,36 +752,35 @@
     <section class="section analytics-section" id="analytics">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge"><i class="fa-solid fa-chart-pie"></i> Metrics</span>
-          <h2 class="section-title">GitHub Analytics &amp; Activity</h2>
-          <p class="section-subtitle">Real-time statistics, language telemetry, and open source contributions from GitHub.</p>
+          <h2 class="section-title">GitHub activity</h2>
+          <p class="section-subtitle">Live numbers from GitHub, loaded when you open the page.</p>
         </div>
 
         <div class="analytics-grid">
           <div class="analytics-card">
             <div class="analytics-card-header">
-              <i class="fa-solid fa-chart-column"></i> Repository Statistics
+              Contribution stats
             </div>
             <div class="analytics-card-body">
-              <img src="https://github-readme-stats.vercel.app/api?username=punitr2007&show_icons=true&theme=gruvbox&hide_border=true&count_private=true&include_all_commits=true" alt="Punit's GitHub Stats" loading="lazy" />
+              <img src="https://github-readme-stats.vercel.app/api?username=punitr2007&show_icons=true&hide_border=true&count_private=true&include_all_commits=true&title_color=1D4ED8&text_color=0E1A22&icon_color=E8590C&bg_color=00000000" alt="Punit's GitHub Stats" loading="lazy" />
             </div>
           </div>
 
           <div class="analytics-card">
             <div class="analytics-card-header">
-              <i class="fa-solid fa-code"></i> Top Language Telemetry
+              Most used languages
             </div>
             <div class="analytics-card-body">
-              <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=punitr2007&layout=compact&theme=gruvbox&hide_border=true&langs_count=8" alt="Top Languages" loading="lazy" />
+              <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=punitr2007&layout=compact&hide_border=true&langs_count=8&title_color=1D4ED8&text_color=0E1A22&icon_color=E8590C&bg_color=00000000" alt="Top Languages" loading="lazy" />
             </div>
           </div>
 
           <div class="analytics-card card-full">
             <div class="analytics-card-header">
-              <i class="fa-solid fa-fire"></i> Continuous Contribution Streak
+              Contribution streak
             </div>
             <div class="analytics-card-body">
-              <img src="https://github-readme-streak-stats.herokuapp.com/?user=punitr2007&theme=gruvbox&hide_border=true" alt="Contribution Streak" loading="lazy" />
+              <img src="https://streak-stats.demolab.com/?user=punitr2007&hide_border=true&background=00000000&ring=E8590C&fire=E8590C&currStreakNum=0E1A22&sideNums=0E1A22&currStreakLabel=1D4ED8&sideLabels=0E1A22&dates=4B5B66" alt="Contribution Streak" loading="lazy" />
             </div>
           </div>
         </div>
@@ -961,23 +790,20 @@
     <!-- Contact & Footer Section -->
     <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="contact-box-glass">
+        <div class="contact-box">
           <div class="contact-content">
-            <span class="section-badge"><i class="fa-solid fa-handshake"></i> Let's Collaborate</span>
-            <h2 class="contact-title">Have a project, idea, or systems question?</h2>
-            <p class="contact-desc">
-              Whether you're interested in real-time multimedia pipelines, custom Tauri desktop tools, digital hardware designs, or high-performance web engineering — my inbox is always open.
-            </p>
+            <h2 class="contact-title">Have a project or a systems question?</h2>
+            <p class="contact-desc">I read every message. Video pipelines, desktop tools, digital design and fast web apps are all good topics.</p>
 
             <div class="contact-actions">
               <a href="mailto:punitr2007@gmail.com" class="btn btn-primary btn-lg">
-                <i class="fa-solid fa-paper-plane"></i> Send an Email
+                Send an email
               </a>
               <a href="https://www.linkedin.com/in/punit-ranjan-53088028a" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-                <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                Message on LinkedIn
               </a>
-              <button class="btn btn-outline btn-lg copy-email-btn" data-email="punitr2007@gmail.com">
-                <i class="fa-solid fa-copy"></i> Copy Email Address
+              <button class="btn btn-ghost btn-lg copy-email-btn" data-email="punitr2007@gmail.com">
+                Copy email address
               </button>
             </div>
           </div>
@@ -989,8 +815,8 @@
   <footer class="site-footer">
     <div class="container footer-content">
       <div class="footer-left">
-        <span class="brand-badge">⚡</span> <b>Punit Ranjan</b> &bull; Systems &amp; Multimedia Engineer
-        <p class="footer-subtext">Engineered with modern HTML5, Vanilla CSS &amp; JavaScript. Hosted on GitHub Pages.</p>
+        <b>Punit Ranjan</b>, systems and multimedia engineer
+        <p class="footer-subtext">Plain HTML, CSS and JavaScript on GitHub Pages.</p>
       </div>
       <div class="footer-right">
         <a href="https://github.com/punitr2007" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -1002,7 +828,7 @@
 
   <!-- Project Details Modal -->
   <div class="modal-backdrop" id="projectModal" aria-hidden="true">
-    <div class="modal-window">
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div class="modal-title-box">
           <span class="modal-badge" id="modalBadge">Architecture</span>
