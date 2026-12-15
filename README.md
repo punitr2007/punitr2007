@@ -38,8 +38,6 @@ Engineering undergraduate at [NSUT](https://nsut.ac.in), New Delhi. I write Rust
 <td align="center" valign="middle" width="38%"><a href="https://github.com/punitr2007/mathstudio"><img src="assets/mathstudio.png" width="260" alt="MathStudio editor"></a></td>
 </tr>
 <tr>
-<td valign="top" width="62%"><b><a href="https://github.com/punitr2007/ims_app">IMS NSUT portal</a></b><br><sub>Next.js 15, TypeScript, Tailwind CSS, Tesseract.js</sub><br>Academic dashboard for NSUT students. Fuzzy search over university circulars, attendance margin tracking, and a background sync engine.</td>
-<td align="center" valign="middle" width="38%"></td>
 </tr>
 <tr>
 <td valign="top" width="62%"><b><a href="https://github.com/punitr2007/PDFtools">PDFtools</a></b><br><sub>Python, Tesseract, Pillow</sub><br>Reads screenshots of exam questions, finds the question numbers, sorts them naturally and builds one clean PDF.</td>
