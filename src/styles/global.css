@@ -61,7 +61,8 @@ p { text-wrap: pretty; }
 .site-head { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); padding-block: 18px; }
 .site-head a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .site-head a:not(.btn):hover { color: var(--blue); }
-.site-head .name { margin-right: auto; font: 800 1.2rem var(--font-display); letter-spacing: -0.02em; }
+.site-head .name { margin-right: auto; font: 800 1.2rem var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+@media (max-width: 480px) { .site-head .extra { display: none; } }
 
 /* Entrances: only when script runs, so nothing stays hidden without it. */
 @media (prefers-reduced-motion: no-preference) {

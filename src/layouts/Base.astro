@@ -45,8 +45,8 @@ const ld = {
     <header class="wrap site-head">
       <a class="name" href={base}>Punit Ranjan</a>
       <a href={`${base}#work`}>Work</a>
-      <a href={`${base}#about`}>About</a>
-      <a href="#contact">Contact</a>
+      <a class:list={{ extra: hasResume }} href={`${base}#about`}>About</a>
+      <a class:list={{ extra: hasResume }} href="#contact">Contact</a>
       {hasResume && <a class="btn" href={`${base}resume.pdf`}>Resume</a>}
     </header>
     <main id="main"><slot /></main>
