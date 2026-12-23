@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Stage from '../components/Stage.astro';
+import { more } from '../data/more';
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Punit Ranjan, software engineer" description="Punit Ranjan builds offline-first software for Android, web and desktop. Try five projects: a private document scanner, a notice search, a disc rescuer, a maths editor and a circuit simulator.">
+  <section class="wrap hero">
+    <h1>Punit Ranjan builds offline-first software</h1>
+    <p class="lead">Fast apps for phone, web and desktop. I am an engineering undergraduate at NSUT, New Delhi, looking for a software internship.</p>
+  </section>
+
+  <Stage projects={projects} />
+
+  <section class="wrap work" id="work">
+    <h2 data-rise>Five finished projects</h2>
+    {projects.map((p, i) => (
+      <article class:list={['row', { flip: i % 2, phones: p.data.phone }]}>
+        <a class="shot" href={`${base}work/${p.id}/`} tabindex="-1" aria-hidden="true" data-rise>
+          {(p.data.phone ? p.data.shots : p.data.shots.slice(0, 1)).map((s) => <Image src={s.src} alt="" widths={p.data.phone ? [240, 480] : [480, 900, 1400]} sizes={p.data.phone ? '(max-width: 800px) 30vw, 18vw' : '(max-width: 800px) 92vw, 58vw'} />)}
+        </a>
+        <div class="about-it">
+          <h3 data-rise><a href={`${base}work/${p.id}/`}>{p.data.title}</a></h3>
+          <p data-rise style="--d:70ms">{p.data.summary}</p>
+          <p class="small stack" data-rise style="--d:140ms">{p.data.stack.join(', ')}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <div class="side"><h2 data-rise>Smaller things that work</h2><p class="lead" data-rise style="--d:70ms">Tools I made because I needed them, and one change to someone else's engine.</p></div>
+      <ul class="sheet" data-rise>
+        {more.map((m) => (
+          <li><div><h3>{m.name}</h3><p>{m.what}</p></div><a href={m.href}>{m.action}<span class="sr">: {m.name}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap me" id="about">
+    <h2 data-rise>About me</h2>
+    <div class="letter">
+      <p class="lead" data-rise>I study engineering at Netaji Subhas University of Technology in Delhi, and I write software most days.</p>
+      <p data-rise>Most of what I build starts with something near me that does not work: a wedding disc that will not copy, a notice board with no search, a lab tool that takes an afternoon to install.</p>
+      <p data-rise>I like the part where the easy version turns out to be wrong. A black box that hides a number on the page but not in the file. A circuit drawing that looks right with half its wires missing. I test until I can say what works, and I write down what does not.</p>
+      <p data-rise>I would like to spend a summer doing that on a team.</p>
+    </div>
+    <dl data-rise style="--d:90ms">
+      <div><dt>Write in</dt><dd>Kotlin, Rust, TypeScript, Python, C++</dd></div>
+      <div><dt>Build for</dt><dd>Android, web, Windows, Linux</dd></div>
+      <div><dt>Looking for</dt><dd>Software internship</dd></div>
+      <div><dt>Based in</dt><dd>New Delhi, India</dd></div>
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 20px var(--gap); align-items: end; padding-block: clamp(16px, 1.6vw, 24px) clamp(24px, 2.4vw, 36px); }
+  .hero .lead { max-width: 34ch; }
+
+  .work { padding-top: var(--section); display: grid; gap: clamp(64px, 8vw, 120px); }
+  .row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px var(--gap); align-items: end; }
+  .row.flip { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .row.flip .shot { order: 2; }
+  .shot { display: block; overflow: hidden; border-radius: var(--radius); background: var(--ink); }
+  .shot img { width: 100%; transition: scale 700ms var(--ease); }
+  .row:hover .shot img { scale: 1.025; }
+  .phones .shot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; padding: 6% 7% 0; background: var(--tone); aspect-ratio: 8 / 5; }
+  .phones .shot img { border-radius: var(--radius) var(--radius) 0 0; }
+  .about-it { display: grid; gap: 14px; }
+  .about-it h3 { font-size: var(--step-head); }
+  .about-it h3 a { text-decoration: none; }
+  .about-it h3 a:hover { color: var(--blue); }
+  .stack { color: var(--muted); }
+
+  .more { background: var(--ink); color: #fff; margin-top: var(--section); padding-block: clamp(72px, 9vw, 136px); }
+  .more .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px var(--gap); align-items: start; }
+  .side { position: sticky; top: 12vh; }
+  .side .lead { margin-top: 20px; max-width: 30ch; }
+  .sheet { background: var(--sheet); color: var(--ink); padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 60px); display: grid; gap: 40px;
+    --r: 14px; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--r)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--r)) 51% repeat-x; /* taste-skill-ignore: cuts the paper edge, not a fill */ }
+  .sheet li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .sheet p { margin-top: 6px; max-width: 42ch; }
+  .sheet a { flex: none; font-weight: 600; color: var(--blue); padding-block: 10px; }
+  .sheet a:hover { color: var(--ink); }
+
+  .me { padding-top: var(--section); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 32px var(--gap); align-items: start; }
+  .letter { display: grid; gap: 1.3em; max-width: 60ch; }
+  dl { display: grid; gap: 22px; background: var(--tone); padding: 28px; border-radius: var(--radius); }
+  dt { font-weight: 600; }
+
+  @media (max-width: 800px) {
+    .hero, .row, .row.flip, .more .wrap, .me { grid-template-columns: minmax(0, 1fr); }
+    .row.flip .shot { order: 0; }
+    .side { position: static; }
+    .sheet li { flex-direction: column; gap: 4px; }
+  }
+</style>

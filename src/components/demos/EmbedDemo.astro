@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { data } = Astro.props.project;
+const shot = data.shots[0];
+---
+<embed-demo>
+  <div class="frame"><Image src={shot.src} alt={shot.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 60vw" /></div>
+  <a class="btn" href={data.embed} target="_blank" rel="noopener" data-title={data.title}>Load the real app</a>
+</embed-demo>
+
+<script>
+  customElements.define('embed-demo', class extends HTMLElement {
+    connectedCallback() {
+      const link = this.querySelector('a')!;
+      link.addEventListener('click', (e) => {
+        // Small screens and modified clicks follow the link to a new tab.
+        if (innerWidth < 900 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const frame = document.createElement('iframe');
+        frame.src = link.href;
+        frame.title = `${link.dataset.title}, running live`;
+        frame.allow = 'clipboard-write';
+        this.querySelector('.frame')!.replaceChildren(frame);
+        const open = link.cloneNode() as HTMLAnchorElement;
+        open.textContent = 'Open full size';
+        link.replaceWith(open);
+        frame.focus();
+      });
+    }
+  });
+</script>
+
+<style>
+  embed-demo { display: grid; gap: 18px; justify-items: start; }
+  .frame { width: 100%; aspect-ratio: 8 / 5; background: var(--tone); border-radius: var(--radius); overflow: hidden; }
+  .frame :global(img), .frame :global(iframe) { width: 100%; height: 100%; border: 0; object-fit: cover; object-position: top left; }
+</style>

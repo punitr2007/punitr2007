@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Base title={`${data.title}: ${data.claim.toLowerCase()} | Punit Ranjan`} description={data.summary}>
+  <section class="wrap top">
+    <h1>{data.title}</h1>
+    <div class="intro">
+      <p class="lead">{data.summary}</p>
+      <p class="act">
+        {data.links.map((l, i) => <a class:list={['btn', { 'btn--tone': i }]} href={l.href}>{l.label}</a>)}
+        {data.demo !== 'embed' && <a class="btn btn--tone" href={`${base}#${project.id}`}>Try the demo</a>}
+      </p>
+    </div>
+  </section>
+
+  <section class:list={['shots', { phone: data.phone }]} aria-label="Screenshots">
+    <div class="wrap">
+      {data.shots.map((s, i) => (
+        <figure data-rise style={`--d:${data.phone ? i * 80 : 0}ms`}>
+          <Image src={s.src} alt={s.alt} loading={i ? 'lazy' : 'eager'} widths={data.phone ? [300, 480] : [600, 1000, 1536]} sizes={data.phone ? '(max-width: 700px) 70vw, 26vw' : '94vw'} />
+          <figcaption>{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <h2 data-rise>How it works</h2>
+    <ol style={`--n:${data.flow.length}`}>
+      {data.flow.map((f, i) => <li data-rise style={`--d:${i * 60}ms`}><h3>{f.step}</h3><p>{f.note}</p></li>)}
+    </ol>
+    <p class="facts" data-rise><b>Built with</b> {data.stack.join(', ')}. <b>Runs on</b> {data.platform.replace(/^Web/, 'the web')}.</p>
+  </section>
+
+  <section class="wrap story"><Content /></section>
+
+  <section class="wrap next">
+    <a href={`${base}work/${next.id}/`} data-rise>
+      <div><h2>Next: {next.data.title}</h2><p class="lead">{next.data.claim}</p></div>
+      <Image src={next.data.shots[0].src} alt="" widths={[360, 720]} sizes="(max-width: 800px) 86vw, 40vw" />
+    </a>
+  </section>
+</Base>
+
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px var(--gap); align-items: end; padding-block: clamp(28px, 5vw, 80px) clamp(32px, 4vw, 56px); }
+  .act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .shots { background: var(--blue); color: #fff; padding-block: clamp(20px, 4vw, 60px); }
+  .shots .wrap { display: grid; gap: clamp(32px, 5vw, 72px); }
+  .shots img { width: 100%; border-radius: var(--radius); }
+  figcaption { margin-top: 12px; }
+  .phone .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 1160px; }
+  .how { padding-top: var(--section); }
+  .how ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin-top: 36px; }
+  .how li { background: var(--tone); padding: 24px 26px 28px 34px; min-height: 150px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+  .how li:first-child { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); padding-left: 24px; }
+  .how li:last-child { background: var(--blue); color: #fff; }
+  .how li p { margin-top: 8px; font-size: var(--step-small); }
+  .facts { margin-top: 28px; }
+  .story { padding-top: var(--section); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.2em var(--gap); }
+  .story :global(h2) { grid-column: 1; margin-top: clamp(32px, 5vw, 72px); }
+  .story :global(h2:first-child) { margin-top: 0; }
+  .story :global(p), .story :global(ul) { grid-column: 2; max-width: 58ch; font-size: var(--step-lead); line-height: 1.5; }
+  .story :global(h2 + p), .story :global(h2 + ul) { margin-top: clamp(32px, 5vw, 72px); }
+  .story :global(h2:first-child + p) { margin-top: 0; }
+  .story :global(ul) { list-style: disc; padding-left: 1.1em; display: grid; gap: 0.7em; }
+  .next { padding-top: var(--section); }
+  .next a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px var(--gap); background: var(--tone); padding: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0; overflow: hidden; border-radius: var(--radius); text-decoration: none; transition: background 200ms, color 200ms; }
+  .next p { margin-top: 14px; }
+  .next img { width: 100%; aspect-ratio: 8 / 4; object-fit: cover; object-position: top; border-radius: var(--radius) var(--radius) 0 0; transition: translate 500ms var(--ease); translate: 0 14px; }
+  .next a:hover img { translate: 0 4px; }
+  .next a:hover { background: var(--ink); color: #fff; }
+  @media (max-width: 1000px) {
+    .how ol { grid-template-columns: 1fr; }
+    .how li, .how li:first-child { clip-path: none; min-height: 0; padding: 18px 22px; border-radius: var(--radius); }
+  }
+  @media (max-width: 800px) {
+    .top, .story, .next a { grid-template-columns: minmax(0, 1fr); }
+    .story :global(p), .story :global(ul) { grid-column: 1; }
+    .story :global(h2 + p), .story :global(h2 + ul) { margin-top: 0; }
+  }
+  @media (max-width: 700px) {
+    .phone .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phone figure:first-child { grid-column: 1 / -1; width: 72%; }
+  }
+</style>

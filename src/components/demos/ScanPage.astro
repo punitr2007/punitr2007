@@ -1,0 +1,33 @@
+---
+// One sample page, drawn twice: as photographed, and as the app would save it.
+interface Props { clean?: boolean }
+const { clean = false } = Astro.props;
+const lines = [[70, 420], [70, 360]];
+---
+<svg viewBox="0 0 640 340" preserveAspectRatio="xMidYMin slice" aria-hidden="true" class:list={['page', clean ? 'page--clean' : 'page--raw']}>
+  <rect width="640" height="440" fill={clean ? '#ffffff' : '#7d7263'} />
+  <g transform={clean ? undefined : 'rotate(-2.4 320 220) translate(12 8) scale(0.965)'}>
+    <rect width="640" height="440" fill={clean ? '#ffffff' : '#d9cba8'} />
+    <text x="48" y="74" class="big">Library membership form</text>
+    <text x="48" y="112" class="note">SAMPLE, not a real document</text>
+    <text x="48" y="178">Name</text><text x="200" y="178">Sample Person</text>
+    <text x="48" y="232">ID no.</text>
+    <text x="200" y="232" data-digits>9999</text><text x="282" y="232">4105</text><text x="364" y="232" data-last>7058</text>
+    {clean && <g data-mask><rect x="194" y="206" width="70" height="35" /><rect x="276" y="206" width="70" height="35" /></g>}
+    {clean && <rect data-warn x="190" y="202" width="240" height="44" fill="none" stroke="#e8590c" stroke-width="6" visibility="hidden" />}
+    {lines.map(([x, w], i) => <rect x={x - 22} y={290 + i * 34} width={w} height="10" fill={clean ? '#b9c6cd' : '#a8987a'} />)}
+  </g>
+  {!clean && (
+    <>
+      <defs><radialGradient id="shade" cx="0.12" cy="0.95" r="1"><stop offset="0" stop-color="#1c150c" stop-opacity="0.72" /><stop offset="0.55" stop-color="#1c150c" stop-opacity="0.24" /><stop offset="1" stop-color="#1c150c" stop-opacity="0" /></radialGradient></defs>
+      <rect width="640" height="440" fill="url(#shade)" />
+    </>
+  )}
+</svg>
+<style>
+  .page { width: 100%; height: 100%; }
+  text { font: 400 27px var(--font-body); fill: #0e1a22; }
+  .big { font: 700 36px var(--font-display); }
+  .note { font-size: 22px; }
+  .page--raw text { fill: #3a3022; }
+</style>

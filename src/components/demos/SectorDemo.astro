@@ -1,0 +1,62 @@
+---
+import { FIELDS, PER_SECOND, recover } from '../../lib/sectors';
+const start = [18, 19, 33, 34, 35, 50];
+const now = recover(start.length);
+---
+<sector-demo>
+  <p class="ask">One second of a Video CD is {PER_SECOND} sectors. Drag across them to scratch the disc.</p>
+  <div class="grid" role="img" aria-label="Seventy-five disc sectors in a grid; scratched ones are orange">
+    {Array.from({ length: PER_SECOND }, (_, i) => <i class:list={{ bad: start.includes(i) }} />)}
+  </div>
+  <div class="tools">
+    <button class="btn btn--tone" type="button" data-scratch>Add a scratch</button>
+    <button class="btn btn--tone" type="button" data-new>New disc</button>
+  </div>
+  <p class="state" aria-live="polite"><b data-saved>{now.saved} sectors saved</b>, <span data-bytes>{now.bytes.toLocaleString('en-US')}</span> bytes of video. Lost: <span data-lost>{now.lostMs}</span> ms.</p>
+  <p class="inside">Inside each sector</p>
+  <ul>{FIELDS.map((f) => <li class:list={{ main: f.bytes > 1000 }}><b>{f.bytes.toLocaleString('en-US')}</b> {f.name}</li>)}</ul>
+</sector-demo>
+
+<script>
+  import { recover } from '../../lib/sectors.ts';
+  customElements.define('sector-demo', class extends HTMLElement {
+    connectedCallback() {
+      const grid = this.querySelector<HTMLElement>('.grid')!;
+      const cells = [...grid.children];
+      const count = () => {
+        const r = recover(cells.filter((c) => c.classList.contains('bad')).length);
+        this.querySelector('[data-saved]')!.textContent = `${r.saved} sectors saved`;
+        this.querySelector('[data-bytes]')!.textContent = r.bytes.toLocaleString('en-US');
+        this.querySelector('[data-lost]')!.textContent = String(r.lostMs);
+      };
+      const hit = (e: PointerEvent) => {
+        const cell = document.elementFromPoint(e.clientX, e.clientY);
+        if (cell?.parentElement === grid) { cell.classList.add('bad'); count(); }
+      };
+      grid.addEventListener('pointerdown', (e) => { grid.setPointerCapture(e.pointerId); hit(e); });
+      grid.addEventListener('pointermove', (e) => { if (grid.hasPointerCapture(e.pointerId)) hit(e); });
+      this.querySelector('[data-scratch]')!.addEventListener('click', () => {
+        const at = Math.floor(Math.random() * (cells.length - 17));
+        [at, at + 1, at + 16, at + 17].forEach((i) => cells[i].classList.add('bad'));
+        count();
+      });
+      this.querySelector('[data-new]')!.addEventListener('click', () => { cells.forEach((c) => c.classList.remove('bad')); count(); });
+    }
+  });
+</script>
+
+<style>
+  sector-demo { display: block; }
+  .ask { font-weight: 600; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; touch-action: none; cursor: crosshair; }
+  .grid i { aspect-ratio: 1.5; background: var(--blue); border-radius: 2px; transition: background 140ms, transform 220ms var(--ease); }
+  .grid i:hover { transform: scale(0.88); }
+  .grid i.bad { background: var(--orange); transform: scale(0.62); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .state { margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .inside { margin: 18px 0 8px; font-weight: 600; }
+  ul { display: flex; flex-wrap: wrap; gap: 5px; }
+  li { background: var(--tone); padding: 10px 12px; border-radius: 2px; font-size: var(--step-small); }
+  li.main { background: var(--blue); color: #fff; flex: 1; min-width: 150px; }
+  @media (max-width: 560px) { .grid i { aspect-ratio: 1; } }
+</style>

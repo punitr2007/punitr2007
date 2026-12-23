@@ -1,0 +1,60 @@
+---
+import notices from '../../data/notices.json';
+const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const tries = ['exam', 'hostel', 'scolarship'];
+---
+<notice-search>
+  <label for="notice-q">Search {notices.length} sample notices</label>
+  <input id="notice-q" type="search" placeholder="Try exam or hostel" autocomplete="off" />
+  <p class="tries">{tries.map((t) => <button type="button" class="btn btn--tone" data-try={t}>{t}</button>)}</p>
+  <p class="count" aria-live="polite">Newest first</p>
+  <ul>
+    {notices.slice(0, 5).map((n) => <li><b>{n.title}</b><span>{n.department}, {day(n.date)}</span></li>)}
+  </ul>
+</notice-search>
+
+<script>
+  import notices from '../../data/notices.json';
+  import { createIndex, type Notice } from '../../lib/notices.ts';
+  customElements.define('notice-search', class extends HTMLElement {
+    connectedCallback() {
+      const index = createIndex(notices);
+      const input = this.querySelector('input')!;
+      const list = this.querySelector('ul')!;
+      const count = this.querySelector('.count')!;
+      const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const row = (n: Notice) => {
+        const li = document.createElement('li');
+        const title = document.createElement('b');
+        const meta = document.createElement('span');
+        title.textContent = n.title;
+        meta.textContent = `${n.department}, ${day(n.date)}`;
+        li.append(title, meta);
+        return li;
+      };
+      const show = () => {
+        const q = input.value.trim();
+        const found = q ? index.search(q).map((r) => r.item) : notices;
+        count.textContent = !q ? 'Newest first' : found.length ? `${found.length} found, best match first` : 'Nothing found. Try another word.';
+        list.replaceChildren(...found.slice(0, 5).map(row));
+      };
+      input.addEventListener('input', show);
+      this.querySelectorAll<HTMLElement>('[data-try]').forEach((b) =>
+        b.addEventListener('click', () => { input.value = b.dataset.try!; show(); }));
+    }
+  });
+</script>
+
+<style>
+  notice-search { display: block; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  input { width: 100%; height: 60px; padding: 0 20px; border: 0; border-radius: var(--radius); background: var(--tone); font-size: var(--step-lead); }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  .tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tries .btn { min-height: 44px; padding-inline: 16px; }
+  .count { margin: 20px 0 10px; color: var(--blue-deep); font-weight: 600; }
+  ul { display: grid; gap: 14px; align-content: start; min-height: 330px; }
+  ul :global(li) { display: grid; line-height: 1.35; }
+  ul :global(b) { font-weight: 600; }
+  ul :global(span) { color: var(--muted); font-size: var(--step-small); }
+</style>

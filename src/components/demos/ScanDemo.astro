@@ -1,0 +1,63 @@
+---
+import ScanPage from './ScanPage.astro';
+---
+<scan-demo>
+  <div class="view" role="img" aria-label="A shadowed photo of a sample form on the left, and the same form cleaned with its ID number partly blacked out on the right">
+    <ScanPage />
+    <div class="over"><ScanPage clean /></div>
+  </div>
+  <div class="tools">
+    <label class="slide"><span>Drag to clean the page</span><input type="range" min="0" max="100" value="48" /></label>
+    <button class="btn btn--tone" type="button" aria-pressed="false">Change one digit</button>
+  </div>
+  <p class="state" aria-live="polite">The number passes its checksum, so the first eight digits are blacked out.</p>
+</scan-demo>
+
+<script>
+  import { check } from '../../lib/verhoeff.ts';
+  customElements.define('scan-demo', class extends HTMLElement {
+    connectedCallback() {
+      const view = this.querySelector<HTMLElement>('.view')!;
+      const range = this.querySelector('input')!;
+      const button = this.querySelector('button')!;
+      const paint = () => view.style.setProperty('--cut', `${range.value}%`);
+      range.addEventListener('input', paint);
+      const follow = (e: PointerEvent) => {
+        const box = view.getBoundingClientRect();
+        range.value = String(((e.clientX - box.left) / box.width) * 100);
+        paint();
+      };
+      view.addEventListener('pointerdown', (e) => { view.setPointerCapture(e.pointerId); follow(e); });
+      view.addEventListener('pointermove', (e) => { if (view.hasPointerCapture(e.pointerId)) follow(e); });
+      button.addEventListener('click', () => {
+        const wrong = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(wrong));
+        button.textContent = wrong ? 'Put the digit back' : 'Change one digit';
+        const last = wrong ? '7059' : '7058';
+        this.querySelectorAll('[data-last]').forEach((t) => { t.textContent = last; });
+        const review = check(`ID no. 9999 4105 ${last}`) === 'review';
+        this.querySelector('[data-mask]')!.setAttribute('visibility', review ? 'hidden' : 'visible');
+        this.querySelector('[data-warn]')!.setAttribute('visibility', review ? 'visible' : 'hidden');
+        this.classList.toggle('review', review);
+        this.querySelector('.state')!.textContent = review
+          ? 'The checksum fails. The app does not guess: it asks you to check this number by hand.'
+          : 'The number passes its checksum, so the first eight digits are blacked out.';
+      });
+    }
+  });
+</script>
+
+<style>
+  scan-demo { display: block; }
+  .view { position: relative; aspect-ratio: 640 / 340; overflow: hidden; border-radius: var(--radius); touch-action: pan-y; cursor: ew-resize; user-select: none; --cut: 48%; }
+  .over { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); }
+  .view::after { content: ''; position: absolute; inset-block: 0; left: var(--cut); width: 6px; margin-left: -3px; background: var(--blue); }
+  .view::before { content: ''; position: absolute; z-index: 1; left: var(--cut); bottom: 18px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: var(--blue); clip-path: polygon(50% 0, 50% 0, 100% 50%, 50% 100%, 0 50%); transition: scale 160ms var(--ease); }
+  .view:hover::before { scale: 1.15; }
+  .tools { display: flex; align-items: end; gap: var(--gap); margin-top: 18px; }
+  .slide { flex: 1; display: grid; gap: 4px; font-weight: 600; }
+  input { width: 100%; height: 32px; accent-color: var(--blue); }
+  .state { margin-top: 14px; min-height: 1.55em; }
+  .review .state { color: var(--orange-deep); font-weight: 600; }
+  @media (max-width: 560px) { .tools { flex-direction: column; align-items: stretch; gap: 12px; } }
+</style>

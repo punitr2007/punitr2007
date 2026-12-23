@@ -1,0 +1,92 @@
+---
+import { Font } from 'astro:assets';
+import { base, hasResume, person } from '../lib/site';
+import '../styles/global.css';
+
+interface Props { title: string; description: string; index?: boolean }
+const { title, description, index = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(`${base}og.png`, Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: new URL(base, Astro.site).href,
+  jobTitle: 'Software engineer',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Netaji Subhas University of Technology' },
+  sameAs: [person.github, person.linkedin],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e8edef" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap site-head">
+      <a class="name" href={base}>Punit Ranjan</a>
+      <a href={`${base}#work`}>Work</a>
+      <a href={`${base}#about`}>About</a>
+      <a href="#contact">Contact</a>
+      {hasResume && <a class="btn" href={`${base}resume.pdf`}>Resume</a>}
+    </header>
+    <main id="main"><slot /></main>
+
+    <footer class="foot" id="contact">
+      <div class="wrap">
+        <div class="card" data-rise>
+          <div class="note">
+            <h2>Write to me</h2>
+            <p class="lead">I am looking for a software internship. I also like hearing about discs that will not read and scans that will not clean up.</p>
+          </div>
+          <ul class="address lead">
+            <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+            <li><a href={person.linkedin}>LinkedIn</a></li>
+            <li><a href={person.github}>GitHub</a></li>
+            {hasResume && <li><a href={`${base}resume.pdf`}>Resume, PDF</a></li>}
+            <li>New Delhi, India</li>
+          </ul>
+          <p class="imprint small">Built with Astro. Prefer a command line? <a href={`${base}terminal/`}>Open the terminal</a>.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const seen = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-rise], .story > *').forEach((el) => seen.observe(el));
+    </script>
+  </body>
+</html>
+
+<style>
+  .foot { background: var(--blue); padding-block: clamp(40px, 5vw, 76px); margin-top: var(--section); }
+  .card { background: var(--sheet); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 96px) var(--gap); padding: clamp(28px, 5vw, 72px); border-radius: var(--radius); }
+  .note p { max-width: 34ch; margin-top: 22px; }
+  .address { display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; }
+  .address li { min-height: 44px; display: flex; align-items: center; }
+  .address a:hover, .imprint a:hover { color: var(--blue); }
+  .imprint { grid-column: 1 / -1; color: var(--muted); }
+  .imprint a { display: inline-block; padding-block: 10px; }
+  @media (max-width: 760px) { .card { grid-template-columns: 1fr; } }
+</style>

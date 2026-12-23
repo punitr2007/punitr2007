@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { base, person } from '../lib/site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const data = {
+  person,
+  projects: projects.map((p) => ({ id: p.id, title: p.data.title, claim: p.data.claim, stack: p.data.stack.join(', '), page: `${base}work/${p.id}/` })),
+};
+---
+<Base title="Terminal | Punit Ranjan" description="Browse Punit Ranjan's projects from a small command line.">
+  <section class="wrap">
+    <h1>Terminal</h1>
+    <p class="lead">The same projects, by keyboard. Start with help.</p>
+    <div class="term">
+      <div class="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <form><label for="cmd">punit$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" /></form>
+    </div>
+    <p class="keys">{['help', 'projects', 'about', 'contact', 'clear'].map((c) => <button class="btn btn--tone" type="button" data-cmd={c}>{c}</button>)}</p>
+    <noscript><p>The terminal needs JavaScript. Everything in it is also on the <a href={base}>home page</a>.</p></noscript>
+  </section>
+  <script is:inline type="application/json" id="term-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  type Line = string | { text: string; href: string };
+  const { person, projects } = JSON.parse(document.getElementById('term-data')!.textContent!) as {
+    person: Record<string, string>;
+    projects: { id: string; title: string; claim: string; stack: string; page: string }[];
+  };
+  const out = document.querySelector('.out')!;
+  const form = document.querySelector<HTMLFormElement>('.term form')!;
+  const input = form.querySelector('input')!;
+  const past: string[] = [];
+  let at = 0;
+
+  const print = (...parts: Line[]) => {
+    const p = document.createElement('p');
+    for (const part of parts) {
+      if (typeof part === 'string') { p.append(part); continue; }
+      const a = document.createElement('a');
+      a.href = part.href;
+      a.textContent = part.text;
+      p.append(a);
+    }
+    out.append(p);
+    out.scrollTop = out.scrollHeight;
+  };
+  const commands = new Map<string, (arg: string) => void>([
+    ['help', () => ['projects        list the projects', 'open <name>     go to a project, for example: open discmaster', 'about           who I am', 'contact         how to reach me', 'clear           empty the screen'].forEach((l) => print(l))],
+    ['projects', () => projects.forEach((p) => print({ text: p.id, href: p.page }, `  ${p.claim}. ${p.stack}`))],
+    ['open', (arg) => {
+      const hit = arg && projects.find((p) => p.id.startsWith(arg) || p.title.toLowerCase().startsWith(arg));
+      if (hit) { print(`Opening ${hit.title}`); location.href = hit.page; } else print(`No project called "${arg}". Type projects for the list.`);
+    }],
+    ['about', () => print(`${person.name}, engineering undergraduate at NSUT, New Delhi. I build offline-first software for phone, web and desktop.`)],
+    ['contact', () => { print({ text: person.email, href: `mailto:${person.email}` }); print({ text: 'LinkedIn', href: person.linkedin }); print({ text: 'GitHub', href: person.github }); }],
+    ['clear', () => out.replaceChildren()],
+  ]);
+  commands.set('ls', commands.get('projects')!);
+  const run = (raw: string) => {
+    const line = raw.trim();
+    if (!line) return;
+    past.push(line);
+    at = past.length;
+    print(`punit$ ${line}`);
+    const [name, ...rest] = line.toLowerCase().split(/\s+/);
+    const command = commands.get(name);
+    if (command) command(rest.join(' ')); else print(`${name}: command not found. Type help.`);
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); input.value = ''; });
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    at = Math.min(past.length, Math.max(0, at + (e.key === 'ArrowUp' ? -1 : 1)));
+    input.value = past[at] ?? '';
+  });
+  document.querySelectorAll<HTMLElement>('[data-cmd]').forEach((b) => b.addEventListener('click', () => run(b.dataset.cmd!)));
+  run('help');
+</script>
+
+<style>
+  section { padding-block: clamp(28px, 5vw, 72px) 0; }
+  .lead { margin-top: 16px; }
+  .term { margin-top: 32px; background: var(--ink); color: #e8edef; border-radius: var(--radius); padding: clamp(16px, 2.5vw, 32px); font-family: ui-monospace, monospace; /* taste-skill-ignore: a real command line */ }
+  .out { height: min(46vh, 420px); overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .out :global(p) { margin-bottom: 6px; }
+  .out :global(a) { color: #8fb0ff; }
+  form { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  input { flex: 1; min-width: 0; min-height: 44px; background: transparent; border: 0; color: inherit; font-family: inherit; }
+  .keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+</style>

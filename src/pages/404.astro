@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/site';
+---
+<Base title="Page not found | Punit Ranjan" description="This page does not exist." index={false}>
+  <section class="wrap">
+    <h1>No page here</h1>
+    <p class="lead">The address may be old. The projects are all on the home page.</p>
+    <p><a class="btn" href={base}>Go to the home page</a></p>
+  </section>
+</Base>
+<style>section { display: grid; gap: 24px; padding-block: clamp(48px, 10vw, 160px) 0; }</style>
