@@ -13,8 +13,9 @@ const { data } = project;
 const { Content } = await render(project);
 ---
 <Base title={`${data.title}: ${data.claim.toLowerCase()} | Punit Ranjan`} description={data.summary}>
-  <section class="wrap top">
-    <h1>{data.title}</h1>
+  <section class="wrap top"><div>
+    <p class="label">{data.platform}</p>
+    <h1>{data.title}</h1></div>
     <div class="intro">
       <p class="lead">{data.summary}</p>
       <p class="act">
@@ -24,8 +25,8 @@ const { Content } = await render(project);
     </div>
   </section>
 
-  <section class:list={['shots', { phone: data.phone }]} aria-label="Screenshots">
-    <div class="wrap">
+  <section class:list={['wrap', 'shots', { phone: data.phone }]} aria-label="Screenshots">
+    <div class="tile">
       {data.shots.map((s, i) => (
         <figure data-rise style={`--d:${data.phone ? i * 80 : 0}ms`}>
           <Image src={s.src} alt={s.alt} loading={i ? 'lazy' : 'eager'} widths={data.phone ? [300, 480] : [600, 1000, 1536]} sizes={data.phone ? '(max-width: 700px) 70vw, 26vw' : '94vw'} />
@@ -54,44 +55,42 @@ const { Content } = await render(project);
 </Base>
 
 <style>
-  .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px var(--gap); align-items: end; padding-block: clamp(28px, 5vw, 80px) clamp(32px, 4vw, 56px); }
-  .act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .shots { background: var(--blue); color: #fff; padding-block: clamp(20px, 4vw, 60px); }
-  .shots .wrap { display: grid; gap: clamp(32px, 5vw, 72px); }
-  .shots img { width: 100%; border-radius: var(--radius); }
-  figcaption { margin-top: 12px; }
-  .phone .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 1160px; }
-  .how { padding-top: var(--section); }
-  .how ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin-top: 36px; }
-  .how li { background: var(--tone); padding: 24px 26px 28px 34px; min-height: 150px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
-  .how li:first-child { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); padding-left: 24px; }
-  .how li:last-child { background: var(--blue); color: #fff; }
-  .how li p { margin-top: 8px; font-size: var(--step-small); }
-  .facts { margin-top: 28px; }
-  .story { padding-top: var(--section); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.2em var(--gap); }
-  .story :global(h2) { grid-column: 1; margin-top: clamp(32px, 5vw, 72px); }
-  .story :global(h2:first-child) { margin-top: 0; }
-  .story :global(p), .story :global(ul) { grid-column: 2; max-width: 58ch; font-size: var(--step-lead); line-height: 1.5; }
-  .story :global(h2 + p), .story :global(h2 + ul) { margin-top: clamp(32px, 5vw, 72px); }
-  .story :global(h2:first-child + p) { margin-top: 0; }
-  .story :global(ul) { list-style: disc; padding-left: 1.1em; display: grid; gap: 0.7em; }
-  .next { padding-top: var(--section); }
-  .next a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px var(--gap); background: var(--tone); padding: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0; overflow: hidden; border-radius: var(--radius); text-decoration: none; transition: background 200ms, color 200ms; }
-  .next p { margin-top: 14px; }
-  .next img { width: 100%; aspect-ratio: 8 / 4; object-fit: cover; object-position: top; border-radius: var(--radius) var(--radius) 0 0; transition: translate 500ms var(--ease); translate: 0 14px; }
-  .next a:hover img { translate: 0 4px; }
-  .next a:hover { background: var(--ink); color: #fff; }
-  @media (max-width: 1000px) {
-    .how ol { grid-template-columns: 1fr; }
-    .how li, .how li:first-child { clip-path: none; min-height: 0; padding: 18px 22px; border-radius: var(--radius); }
-  }
+  .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 20px 40px; align-items: end; padding-block: clamp(32px, 5vw, 64px) 28px; }
+  h1 { margin-top: 8px; }
+  .act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .shots .tile { background: var(--tone); padding: clamp(12px, 2.4vw, 32px); display: grid; gap: 32px; }
+  .shots img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+  figcaption { margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
+  .phone .tile { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; gap: clamp(12px, 3vw, 40px); }
+  .how { padding-top: 72px; }
+  .how ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+  .how li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .how li:last-child { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .how h3 { font-size: var(--step-text); letter-spacing: -0.01em; }
+  .how li p { margin-top: 4px; font-size: var(--step-small); line-height: 1.45; }
+  .facts { margin-top: 20px; font-size: var(--step-small); color: var(--muted); }
+  .facts b { color: var(--ink); font-weight: 500; }
+  .story { padding-top: 72px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1em 40px; }
+  .story :global(h2) { grid-column: 1; margin-top: 40px; font-size: var(--step-title); }
+  .story :global(h2:first-child), .story :global(h2:first-child + p) { margin-top: 0; }
+  .story :global(p), .story :global(ul) { grid-column: 2; max-width: 62ch; font-size: var(--step-lead); line-height: 1.7; }
+  .story :global(h2 + p), .story :global(h2 + ul) { margin-top: 40px; }
+  .story :global(ul) { list-style: disc; padding-left: 1.1em; display: grid; gap: 0.5em; }
+  .story :global(li::marker) { color: var(--accent); }
+  .next { padding-top: 72px; }
+  .next a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; background: var(--card); border: 1px solid var(--line); padding: var(--pad) var(--pad) 0; overflow: hidden; border-radius: var(--radius-tile); text-decoration: none; transition: border-color 200ms; }
+  .next p { margin-top: 6px; }
+  .next img { width: 100%; aspect-ratio: 8 / 4; object-fit: cover; object-position: top; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; transition: translate 400ms var(--ease); translate: 0 10px; }
+  .next a:hover { border-color: var(--muted); }
+  .next a:hover img { translate: 0 2px; }
+  @media (max-width: 960px) { .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 800px) {
     .top, .story, .next a { grid-template-columns: minmax(0, 1fr); }
     .story :global(p), .story :global(ul) { grid-column: 1; }
     .story :global(h2 + p), .story :global(h2 + ul) { margin-top: 0; }
   }
-  @media (max-width: 700px) {
-    .phone .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) {
+    .phone .tile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .phone figure:first-child { grid-column: 1 / -1; width: 72%; }
   }
 </style>

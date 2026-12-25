@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/punitr2007',
   trailingSlash: 'always',
   fonts: [
-    { provider: fontProviders.google(), name: 'Bricolage Grotesque', cssVariable: '--font-display', weights: [700, 800], styles: ['normal'], subsets: ['latin'], fallbacks: ['system-ui', 'sans-serif'] },
-    { provider: fontProviders.google(), name: 'Instrument Sans', cssVariable: '--font-body', weights: [400, 600], styles: ['normal'], subsets: ['latin'], fallbacks: ['system-ui', 'sans-serif'] },
+    { provider: fontProviders.google(), name: 'Space Grotesk', cssVariable: '--font-body', weights: ['300 700'], styles: ['normal'], subsets: ['latin'], fallbacks: ['system-ui', 'sans-serif'] },
+    { provider: fontProviders.google(), name: 'IBM Plex Mono', cssVariable: '--font-mono', weights: [400, 500], styles: ['normal'], subsets: ['latin'], fallbacks: ['ui-monospace', 'monospace'] },
   ],
 });

@@ -33,44 +33,58 @@ const ld = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#e8edef" />
+    <meta name="theme-color" content="#f9f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0c0b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <Font cssVariable="--font-mono" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          let saved = null;
+          try { saved = localStorage.getItem('theme'); } catch {}
+          root.classList.toggle('dark', saved ? saved === 'dark' : system.matches);
+        };
+        root.classList.add('js');
+        apply();
+        system.addEventListener('change', apply);
+      })();
+    </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap site-head">
-      <a class="name" href={base}>Punit Ranjan</a>
-      <a href={`${base}#work`}>Work</a>
-      <a class:list={{ extra: hasResume }} href={`${base}#about`}>About</a>
-      <a class:list={{ extra: hasResume }} href="#contact">Contact</a>
-      {hasResume && <a class="btn" href={`${base}resume.pdf`}>Resume</a>}
+    <header class="site-head">
+      <div class="wrap">
+        <a class="name" href={base}><span class="mark" aria-hidden="true">P</span>Punit Ranjan</a>
+        <nav aria-label="Main">
+          <a class="extra" href={`${base}#work`}>Work</a>
+          <a class="extra" href={`${base}#about`}>About</a>
+          <a class="extra" href={`${base}#contact`}>Contact</a>
+          {hasResume && <a href={`${base}resume.pdf`}>Resume</a>}
+        </nav>
+        <button class="mode" type="button" aria-label="Switch between light and dark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z" /><g class="sun"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></g></svg>
+        </button>
+      </div>
     </header>
     <main id="main"><slot /></main>
 
-    <footer class="foot" id="contact">
-      <div class="wrap">
-        <div class="card" data-rise>
-          <div class="note">
-            <h2>Write to me</h2>
-            <p class="lead">I am looking for a software internship. I also like hearing about discs that will not read and scans that will not clean up.</p>
-          </div>
-          <ul class="address lead">
-            <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
-            <li><a href={person.linkedin}>LinkedIn</a></li>
-            <li><a href={person.github}>GitHub</a></li>
-            {hasResume && <li><a href={`${base}resume.pdf`}>Resume, PDF</a></li>}
-            <li>New Delhi, India</li>
-          </ul>
-          <p class="imprint small">Built with Astro. Prefer a command line? <a href={`${base}terminal/`}>Open the terminal</a>.</p>
-        </div>
-      </div>
+    <footer class="wrap foot small">
+      <a href={`mailto:${person.email}`}>Email</a>
+      <a href={person.linkedin}>LinkedIn</a>
+      <a href={person.github}>GitHub</a>
+      <a href={`${base}terminal/`}>Terminal</a>
+      <span class="muted">New Delhi, India</span>
     </footer>
 
     <script>
+      document.querySelector('.mode')!.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* private mode: lasts for this page */ }
+      });
       const seen = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
       }, { rootMargin: '0px 0px -8% 0px' });
@@ -80,13 +94,21 @@ const ld = {
 </html>
 
 <style>
-  .foot { background: var(--blue); padding-block: clamp(40px, 5vw, 76px); margin-top: var(--section); }
-  .card { background: var(--sheet); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 96px) var(--gap); padding: clamp(28px, 5vw, 72px); border-radius: var(--radius); }
-  .note p { max-width: 34ch; margin-top: 22px; }
-  .address { display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; }
-  .address li { min-height: 44px; display: flex; align-items: center; }
-  .address a:hover, .imprint a:hover { color: var(--blue); }
-  .imprint { grid-column: 1 / -1; color: var(--muted); }
-  .imprint a { display: inline-block; padding-block: 10px; }
-  @media (max-width: 760px) { .card { grid-template-columns: 1fr; } }
+  .site-head { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .site-head .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+  .site-head a { text-decoration: none; }
+  .name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-weight: 600; font-size: var(--step-small); letter-spacing: -0.01em; white-space: nowrap; }
+  .mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); font: 500 var(--step-label) var(--font-mono); }
+  nav { display: flex; gap: clamp(4px, 1vw, 12px); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; font-size: var(--step-small); font-weight: 500; }
+  nav a:hover, .foot a:hover { color: var(--accent-text); }
+  .mode { width: 44px; height: 44px; display: none; place-items: center; background: none; border: 0; }
+  :global(.js) .mode { display: grid; }
+  .mode:hover { color: var(--accent-text); }
+  .sun, :global(.dark) .moon { display: none; }
+  :global(.dark) .sun { display: inline; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-block: 40px 48px; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot span { margin-left: auto; }
+  @media (max-width: 480px) { .extra:not(:first-child) { display: none; } .foot span { margin-left: 0; } }
 </style>

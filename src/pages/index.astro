@@ -4,100 +4,136 @@ import { getCollection } from 'astro:content';
 import Stage from '../components/Stage.astro';
 import { more } from '../data/more';
 import Base from '../layouts/Base.astro';
-import { base } from '../lib/site';
+import { base, hasResume, person } from '../lib/site';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const stack = ['Kotlin', 'Rust', 'TypeScript', 'Python', 'C++', 'Jetpack Compose', 'React', 'Next.js', 'Tauri', 'WebAssembly', 'FFmpeg', 'GitHub Actions', 'Linux'];
 ---
 <Base title="Punit Ranjan, software engineer" description="Punit Ranjan builds offline-first software for Android, web and desktop. Try five projects: a private document scanner, a notice search, a disc rescuer, a maths editor and a circuit simulator.">
-  <section class="wrap hero">
-    <h1>Punit Ranjan builds offline-first software</h1>
-    <p class="lead">Fast apps for phone, web and desktop. I am an engineering undergraduate at NSUT, New Delhi, looking for a software internship.</p>
-  </section>
+  <div class="wrap bento">
+    <section class="tile intro">
+      <div class="copy">
+        <p class="label">Software engineer in New Delhi</p>
+        <h1>I build software that works offline.</h1>
+        <p class="lead">Apps for phone, web and desktop: a scanner that never uploads, a search over ten years of college notices, a rescuer for scratched discs.</p>
+        <p class="act">
+          <a class="btn" href="#work">See the work</a>
+          {hasResume && <a class="btn btn--tone" href={`${base}resume.pdf`}>Resume</a>}
+        </p>
+      </div>
+      <dl>
+        <div><dt class="label">Study</dt><dd>NSUT, 2025 to 2029</dd></div>
+        <div><dt class="label">Focus</dt><dd>Android, web, desktop</dd></div>
+        <div><dt class="label">Projects</dt><dd>5 finished</dd></div>
+      </dl>
+    </section>
 
-  <Stage projects={projects} />
+    <section class="tile now">
+      <h2 class="label">Now <span aria-hidden="true"></span></h2>
+      <p class="big">Looking for a software internship.</p>
+      <dl>
+        <div><dt class="label">Degree</dt><dd>B.Tech in Electronics and Communication Engineering (AI and Machine Learning)</dd></div>
+        <div><dt class="label">Reach me</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+      </dl>
+    </section>
 
-  <section class="wrap work" id="work">
-    <h2 data-rise>Five finished projects</h2>
+    <Stage projects={projects} />
+
+    <h2 class="head" id="work" data-rise>Projects</h2>
     {projects.map((p, i) => (
-      <article class:list={['row', { flip: i % 2, phones: p.data.phone }]}>
-        <a class="shot" href={`${base}work/${p.id}/`} tabindex="-1" aria-hidden="true" data-rise>
-          {(p.data.phone ? p.data.shots : p.data.shots.slice(0, 1)).map((s) => <Image src={s.src} alt="" widths={p.data.phone ? [240, 480] : [480, 900, 1400]} sizes={p.data.phone ? '(max-width: 800px) 30vw, 18vw' : '(max-width: 800px) 92vw, 58vw'} />)}
-        </a>
-        <div class="about-it">
-          <h3 data-rise><a href={`${base}work/${p.id}/`}>{p.data.title}</a></h3>
-          <p data-rise style="--d:70ms">{p.data.summary}</p>
-          <p class="small stack" data-rise style="--d:140ms">{p.data.stack.join(', ')}</p>
+      <a class:list={['tile', 'proj', `proj-${i}`]} href={`${base}work/${p.id}/`} data-rise style={`--d:${(i % 3) * 60}ms`}>
+        <div class="copy">
+          <h3>{p.data.title}</h3>
+          <p class="muted">{p.data.claim}.</p>
+          <ul class="chips">{p.data.stack.slice(0, 3).map((t) => <li>{t}</li>)}</ul>
         </div>
-      </article>
+        <div class="shot">
+          {(p.data.phone ? p.data.shots : p.data.shots.slice(0, 1)).map((s) => <Image src={s.src} alt="" widths={p.data.phone ? [200, 400] : [400, 800]} sizes={p.data.phone ? '(max-width: 860px) 28vw, 150px' : '(max-width: 860px) 90vw, 440px'} />)}
+        </div>
+      </a>
     ))}
-  </section>
 
-  <section class="more">
-    <div class="wrap">
-      <div class="side"><h2 data-rise>Smaller things that work</h2><p class="lead" data-rise style="--d:70ms">Tools I made because I needed them, and one change to someone else's engine.</p></div>
-      <ul class="sheet" data-rise>
-        {more.map((m) => (
-          <li><div><h3>{m.name}</h3><p>{m.what}</p></div><a href={m.href}>{m.action}<span class="sr">: {m.name}</span></a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    <section class="tile small-things" data-rise>
+      <h2>Smaller things</h2>
+      <ul>{more.map((m) => <li><div><h3>{m.name}</h3><p class="small muted">{m.what}</p></div><a class="small" href={m.href}>{m.action}<span class="sr">: {m.name}</span></a></li>)}</ul>
+    </section>
 
-  <section class="wrap me" id="about">
-    <h2 data-rise>About me</h2>
-    <div class="letter">
-      <p class="lead" data-rise>I study engineering at Netaji Subhas University of Technology in Delhi, and I write software most days.</p>
-      <p data-rise>Most of what I build starts with something near me that does not work: a wedding disc that will not copy, a notice board with no search, a lab tool that takes an afternoon to install.</p>
-      <p data-rise>I like the part where the easy version turns out to be wrong. A black box that hides a number on the page but not in the file. A circuit drawing that looks right with half its wires missing. I test until I can say what works, and I write down what does not.</p>
-      <p data-rise>I would like to spend a summer doing that on a team.</p>
+    <div class="side">
+      <section class="tile about" id="about" data-rise>
+        <h2>About</h2>
+        <p>Most of what I build starts with something near me that does not work: a wedding disc that will not copy, or a notice board with no search.</p>
+        <p>I test until I can say what works, and I write down what does not.</p>
+      </section>
+      <section class="tile stack" data-rise>
+        <h2>Stack</h2>
+        <ul class="chips">{stack.map((t) => <li>{t}</li>)}</ul>
+      </section>
+      <section class="contact" id="contact" data-rise>
+        <h2>Write to me</h2>
+        <p>About an internship, or a disc that will not read.</p>
+        <p class="links"><a href={`mailto:${person.email}`}>{person.email}</a><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a></p>
+      </section>
     </div>
-    <dl data-rise style="--d:90ms">
-      <div><dt>Write in</dt><dd>Kotlin, Rust, TypeScript, Python, C++</dd></div>
-      <div><dt>Build for</dt><dd>Android, web, Windows, Linux</dd></div>
-      <div><dt>Looking for</dt><dd>Software internship</dd></div>
-      <div><dt>Based in</dt><dd>New Delhi, India</dd></div>
-    </dl>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 20px var(--gap); align-items: end; padding-block: clamp(16px, 1.6vw, 24px) clamp(24px, 2.4vw, 36px); }
-  .hero .lead { max-width: 34ch; }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-top: 28px; }
+  .bento > :global(*) { grid-column: 1 / -1; }
 
-  .work { padding-top: var(--section); display: grid; gap: clamp(64px, 8vw, 120px); }
-  .row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px var(--gap); align-items: end; }
-  .row.flip { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .row.flip .shot { order: 2; }
-  .shot { display: block; overflow: hidden; border-radius: var(--radius); background: var(--ink); }
-  .shot img { width: 100%; transition: scale 700ms var(--ease); }
-  .row:hover .shot img { scale: 1.025; }
-  .phones .shot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; padding: 6% 7% 0; background: var(--tone); aspect-ratio: 8 / 5; }
-  .phones .shot img { border-radius: var(--radius) var(--radius) 0 0; }
-  .about-it { display: grid; gap: 14px; }
-  .about-it h3 { font-size: var(--step-head); }
-  .about-it h3 a { text-decoration: none; }
-  .about-it h3 a:hover { color: var(--blue); }
-  .stack { color: var(--muted); }
+  .bento > .intro { grid-column: span 8; display: grid; grid-template-rows: 1fr auto; }
+  .intro .copy { padding: var(--pad); }
+  .intro h1 { margin-block: 14px 14px; max-width: 16ch; }
+  .intro .lead { max-width: 52ch; }
+  .act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .intro dl { display: flex; flex-wrap: wrap; gap: 14px 44px; padding: 18px var(--pad); border-top: 1px solid var(--line); }
+  dd { font-weight: 500; }
 
-  .more { background: var(--ink); color: #fff; margin-top: var(--section); padding-block: clamp(72px, 9vw, 136px); }
-  .more .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px var(--gap); align-items: start; }
-  .side { position: sticky; top: 12vh; }
-  .side .lead { margin-top: 20px; max-width: 30ch; }
-  .sheet { background: var(--sheet); color: var(--ink); padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 60px); display: grid; gap: 40px;
-    --r: 14px; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--r)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--r)) 51% repeat-x; /* taste-skill-ignore: cuts the paper edge, not a fill */ }
-  .sheet li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
-  .sheet p { margin-top: 6px; max-width: 42ch; }
-  .sheet a { flex: none; font-weight: 600; color: var(--blue); padding-block: 10px; }
-  .sheet a:hover { color: var(--ink); }
+  .bento > .now { grid-column: span 4; padding: var(--pad); background: var(--tone); display: flex; flex-direction: column; gap: 14px; }
+  .now h2 { display: flex; justify-content: space-between; align-items: center; letter-spacing: 0; }
+  .now h2 span { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .now .big { font-size: var(--step-title); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+  .now dl { margin-top: auto; display: grid; gap: 14px; }
+  .now dd { font-weight: 400; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: no-preference) { .now h2 span { animation: pulse 2.4s ease-in-out infinite; } @keyframes pulse { 50% { opacity: 0.45; scale: 0.86; } } }
 
-  .me { padding-top: var(--section); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 32px var(--gap); align-items: start; }
-  .letter { display: grid; gap: 1.3em; max-width: 60ch; }
-  dl { display: grid; gap: 22px; background: var(--tone); padding: 28px; border-radius: var(--radius); }
-  dt { font-weight: 600; }
+  .head { margin-top: 32px; }
+  .proj { display: grid; grid-template-rows: auto 1fr; overflow: hidden; text-decoration: none; transition: border-color 200ms, translate 260ms var(--ease); }
+  .proj:hover { border-color: var(--muted); translate: 0 -3px; }
+  .proj:hover h3 { color: var(--accent-text); }
+  .proj .copy { padding: 24px 24px 20px; display: grid; gap: 8px; align-content: start; }
+  .proj .chips { margin-top: 8px; }
+  .proj .shot { margin-left: 24px; aspect-ratio: 16 / 9; overflow: hidden; border: solid var(--line); border-width: 1px 0 0 1px; border-top-left-radius: 10px; align-self: end; }
+  .proj .shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .bento > .proj-0 { grid-column: span 7; }
+  .bento > .proj-1 { grid-column: span 5; }
+  .bento > .proj-2, .bento > .proj-3, .bento > .proj-4 { grid-column: span 4; }
+  .proj-0 .shot { margin-inline: 24px; border: 0; border-radius: 0; aspect-ratio: auto; height: 260px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .proj-0 .shot :global(img) { border-radius: 10px 10px 0 0; }
+  .proj-2 .shot :global(img) { object-fit: cover; object-position: left center; }
 
-  @media (max-width: 800px) {
-    .hero, .row, .row.flip, .more .wrap, .me { grid-template-columns: minmax(0, 1fr); }
-    .row.flip .shot { order: 0; }
-    .side { position: static; }
-    .sheet li { flex-direction: column; gap: 4px; }
+  .small-things, .about, .stack, .contact { padding: var(--pad); }
+  .bento > .small-things { grid-column: span 7; }
+  .small-things ul { margin-top: 10px; }
+  .small-things li { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 16px; }
+  .small-things li + li { border-top: 1px solid var(--line); }
+  .small-things h3 { font-size: var(--step-text); letter-spacing: -0.01em; }
+  .small-things p { margin-top: 2px; }
+  .small-things a { flex: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+  .small-things a:hover { color: var(--accent-text); }
+  .bento > .side { grid-column: span 5; display: grid; gap: var(--gap); grid-template-rows: auto auto 1fr; }
+  .about { display: grid; gap: 10px; }
+  .about h2, .stack h2, .small-things h2, .contact h2 { font-size: var(--step-title); }
+  .stack .chips { margin-top: 14px; }
+  .contact { background: var(--accent-fill); color: #fff; border-radius: var(--radius-tile); display: grid; gap: 8px; align-content: start; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; font-weight: 500; }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .links a:hover { text-decoration-thickness: 3px; }
+  .contact :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 860px) {
+    .bento { gap: 12px; padding-top: 16px; }
+    .bento > .intro, .bento > .now, .bento > .proj, .bento > .small-things, .bento > .side { grid-column: 1 / -1; }
+    .proj-0 .shot { height: 210px; gap: 10px; }
   }
+  @media (max-width: 480px) { .small-things li { flex-direction: column; align-items: start; gap: 0; } .intro dl { gap: 12px 28px; } }
 </style>

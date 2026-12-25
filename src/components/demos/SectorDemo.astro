@@ -47,16 +47,16 @@ const now = recover(start.length);
 
 <style>
   sector-demo { display: block; }
-  .ask { font-weight: 600; margin-bottom: 14px; }
+  .ask { font-weight: 500; margin-bottom: 14px; }
   .grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; touch-action: none; cursor: crosshair; }
-  .grid i { aspect-ratio: 1.5; background: var(--blue); border-radius: 2px; transition: background 140ms, transform 220ms var(--ease); }
+  .grid i { aspect-ratio: 1.5; background: var(--muted); border-radius: 2px; transition: background 140ms, transform 220ms var(--ease); }
   .grid i:hover { transform: scale(0.88); }
-  .grid i.bad { background: var(--orange); transform: scale(0.62); }
+  .grid i.bad { background: var(--accent); transform: scale(0.62); }
   .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .state { margin-top: 14px; font-variant-numeric: tabular-nums; }
   .inside { margin: 18px 0 8px; font-weight: 600; }
   ul { display: flex; flex-wrap: wrap; gap: 5px; }
-  li { background: var(--tone); padding: 10px 12px; border-radius: 2px; font-size: var(--step-small); }
-  li.main { background: var(--blue); color: #fff; flex: 1; min-width: 150px; }
+  li { background: var(--tone); padding: 6px 10px; border-radius: 4px; font-size: var(--step-label); }
+  li.main { background: var(--ink); color: var(--paper); flex: 1; min-width: 150px; }
   @media (max-width: 560px) { .grid i { aspect-ratio: 1; } }
 </style>
