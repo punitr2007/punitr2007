@@ -53,8 +53,8 @@ const stack = ['Kotlin', 'Rust', 'TypeScript', 'Python', 'C++', 'Jetpack Compose
     ))}
 
     <section class="tile small-things" data-rise>
-      <h2>Smaller things</h2>
-      <ul>{more.map((m) => <li><div><h3>{m.name}</h3><p class="small muted">{m.what}</p></div><a class="small" href={m.href}>{m.action}<span class="sr">: {m.name}</span></a></li>)}</ul>
+      <h2>More work</h2>
+      <ul>{more.map((m) => <li><div><h3>{m.name}{m.wip && <span class="wip">In progress</span>}</h3><p class="small muted">{m.what}</p></div><a class="small" href={m.href}>{m.action}<span class="sr">: {m.name}</span></a></li>)}</ul>
     </section>
 
     <div class="side">
@@ -118,6 +118,7 @@ const stack = ['Kotlin', 'Rust', 'TypeScript', 'Python', 'C++', 'Jetpack Compose
   .small-things li + li { border-top: 1px solid var(--line); }
   .small-things h3 { font-size: var(--step-text); letter-spacing: -0.01em; }
   .small-things p { margin-top: 2px; }
+  .wip { display: inline-block; margin-left: 10px; padding: 1px 8px; border-radius: 6px; background: var(--tone); color: var(--muted); font: 400 var(--step-label) / 1.6 var(--font-mono); letter-spacing: 0; }
   .small-things a { flex: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
   .small-things a:hover { color: var(--accent-text); }
   .bento > .side { grid-column: span 5; display: grid; gap: var(--gap); grid-template-rows: auto auto 1fr; }

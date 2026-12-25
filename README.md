@@ -14,12 +14,12 @@ I build offline-first software for phone, web and desktop. Engineering undergrad
 | **[MathStudio](https://punitr2007.github.io/mathstudio/)**<br>[Case study](https://punitr2007.github.io/punitr2007/work/mathstudio/) · [Code](https://github.com/punitr2007/mathstudio) | Editor with equations inside the sentence, exported as LaTeX or Markdown | React 19, TypeScript, MathLive, Tauri |
 | **[HDL EDA Studio](https://punitr2007.github.io/Verilog_Tool/)**<br>[Case study](https://punitr2007.github.io/punitr2007/work/hdl-studio/) · [Code](https://github.com/punitr2007/Verilog_Tool) | Runs Verilog and VHDL simulators in the browser, with waveforms and circuit drawings | WebAssembly, JavaScript, Yosys, Tauri |
 
-## Smaller things
+## More work
 
+- [Smooth motion for mpvEx](https://github.com/punitr2007/mpvEx/tree/feature/svpflow) (in progress): plays 24 fps films at 48 fps on an Android phone, using its GPU
+- [Tattva](https://github.com/punitr2007/Tattva) (in progress): searches 49 Hindi scripture books in outdated fonts, and quotes the exact verse and page
+- [KhojNet](https://github.com/punitr2007/KhojNet) (in progress): answers questions about Indian public records, with a source for each claim
 - [NSUT study hub](https://study-material-five.vercel.app/): course files and 2,528 practice questions
-- [LeetCode Problem Copier](https://addons.mozilla.org/en-US/firefox/addon/leetcode-problem-copier/): Firefox add-on
-- [JLab Linux Controller](https://github.com/punitr2007/jlab-linux-controller): noise control and equaliser for JLab headphones
-- [SmartPlayer](https://github.com/punitr2007/SmartPlayer) and [lsfg configs](https://github.com/punitr2007/lsfg-mpv-interpolation-configs): smooth motion for films in mpv
 - [openmcm2](https://github.com/crspytopgn/openmcm2/pull/329): merged change adding NVIDIA frame generation
 
 ## This repository
