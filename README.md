@@ -22,6 +22,19 @@ I build offline-first software for phone, web and desktop. Engineering undergrad
 - [NSUT study hub](https://study-material-five.vercel.app/): course files and 2,528 practice questions
 - [openmcm2](https://github.com/crspytopgn/openmcm2/pull/329): merged change adding NVIDIA frame generation
 
+## GitHub stats
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=punitr2007&theme=github_dark">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=punitr2007&theme=github" alt="Total stars, commits, pull requests and issues">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=punitr2007&theme=github_dark">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=punitr2007&theme=github" alt="Most used languages by repository">
+</picture>
+
+![Profile views](https://komarev.com/ghpvc/?username=punitr2007&label=Profile%20views&color=ad4f1c&style=flat-square)
+
 ## This repository
 
 The portfolio is an [Astro](https://astro.build) site. `npm install`, then `npm run dev`. Each project is one file in `src/content/projects/`. `npm test` checks the demo logic. Put a resume at `public/resume.pdf` and the Resume button appears.
